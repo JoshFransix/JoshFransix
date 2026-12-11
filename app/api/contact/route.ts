@@ -1,9 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY)
-
 export async function POST(req: NextRequest) {
+  // Create the client per request so builds don't need RESEND_API_KEY.
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) {
+    return NextResponse.json(
+      { success: false, error: "Contact form is not configured." },
+      { status: 503 }
+    );
+  }
+  const resend = new Resend(apiKey);
+
   try {
     const { name, email, message } = await req.json();
 
