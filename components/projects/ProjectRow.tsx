@@ -7,7 +7,9 @@ export function ProjectRow({ project }: { project: Project }) {
   const { slug, name, role, summary, stack, links, note, shot, flow } = project;
 
   return (
-    <li className="project-row group grid items-center gap-x-6 gap-y-1 border-b border-border py-3.5 transition-colors hover:bg-tint md:grid-cols-[1.1fr_1.4fr_240px] lg:grid-cols-[1.1fr_2fr_250px]">
+    <li
+      data-swarm="row"
+      className="project-row group grid items-center gap-x-6 gap-y-1 border-b border-border py-3.5 transition-colors hover:bg-tint md:grid-cols-[1.1fr_1.4fr_240px] lg:grid-cols-[1.1fr_2fr_250px]">
       <div className="flex items-center gap-4">
         {shot && (
           <Image

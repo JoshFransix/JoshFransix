@@ -45,7 +45,9 @@ export function ProjectCard({ project }: { project: Project }) {
     project;
 
   return (
-    <article className="project-card group flex flex-col rounded-xl border border-border bg-card px-[18px] py-5 transition duration-200 hover:-translate-y-0.5 md:p-6">
+    <article
+      data-swarm="card"
+      className="project-card group flex flex-col rounded-xl border border-border bg-card px-[18px] py-5 transition duration-200 hover:-translate-y-0.5 md:p-6">
       <Picture project={project} view={view} />
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>

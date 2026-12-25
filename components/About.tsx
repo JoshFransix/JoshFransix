@@ -22,6 +22,11 @@ export function About() {
           </p>
         </div>
       </div>
+      <div
+        data-swarm="globe"
+        aria-hidden="true"
+        className="h-[220px] motion-reduce:hidden md:h-[280px]"
+      />
     </section>
   );
 }

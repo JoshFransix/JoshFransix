@@ -24,6 +24,12 @@ export function Contact() {
           </a>
           <CopyButton text={site.email} />
         </div>
+        <div
+          data-swarm="hello"
+          data-text="hello."
+          aria-hidden="true"
+          className="mt-5 h-[100px] max-w-[380px] motion-reduce:hidden md:h-[130px]"
+        />
       </div>
       <ContactForm />
     </section>

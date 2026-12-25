@@ -10,6 +10,7 @@ const inter = Inter({
 });
 
 const jetbrainsMono = JetBrains_Mono({
+  weight: "400",
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",

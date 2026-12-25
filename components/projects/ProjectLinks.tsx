@@ -1,4 +1,5 @@
 import type { ProjectLink } from "@/data/projects";
+import { ArrowIcon } from "../ArrowIcon";
 
 interface ProjectLinksProps {
   name: string;
@@ -27,12 +28,7 @@ export function ProjectLinks({
         >
           {label}
           <span className="sr-only"> {name}</span>
-          <span
-            aria-hidden="true"
-            className="text-accent transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
-          >
-            &#8599;
-          </span>
+          <ArrowIcon className="text-accent transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
         </a>
       ))}
       {note && (
