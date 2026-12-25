@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { kinds, projects } from "@/data/projects";
+import { SectionHeading } from "../SectionHeading";
+import { announceChange } from "../swarm/change";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectFilter, type Filter } from "./ProjectFilter";
 import { ProjectRow } from "./ProjectRow";
@@ -40,6 +42,7 @@ export function ProjectBrowser() {
   useEffect(() => {
     if (shown.current === filter) return;
     shown.current = filter;
+    announceChange();
     const label = kinds.find(({ id }) => id === filter)?.label;
     setAnnouncement(
       `Showing ${visible.length} ${label ? `${label} ` : ""}projects`,
@@ -62,6 +65,17 @@ export function ProjectBrowser() {
 
   return (
     <>
+      <div className="flex items-end justify-between">
+        <div>
+          <SectionHeading number="03." title="Projects" />
+        </div>
+        <div
+          data-swarm="count"
+          data-text={visible.length}
+          aria-hidden="true"
+          className="-mb-3.5 h-[84px] w-[130px] md:h-[104px] md:w-[190px]"
+        />
+      </div>
       <ProjectFilter value={filter} onChange={choose} />
       <p role="status" className="sr-only">
         {announcement}

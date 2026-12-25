@@ -4,6 +4,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Skills } from "@/components/Skills";
+import { SwarmLoader } from "@/components/swarm/SwarmLoader";
 import { Projects } from "@/components/projects/Projects";
 
 export default function Home() {
@@ -24,6 +25,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <SwarmLoader />
     </>
   );
 }

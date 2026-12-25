@@ -1,5 +1,4 @@
 import { kinds, otherProjects } from "@/data/projects";
-import { SectionHeading } from "../SectionHeading";
 import { ProjectBrowser } from "./ProjectBrowser";
 import { ProjectLinks } from "./ProjectLinks";
 
@@ -10,7 +9,6 @@ export function Projects() {
       {kinds.map(({ id }) => (
         <span key={id} id={`projects-${id}`} className="absolute top-0" />
       ))}
-      <SectionHeading number="03." title="Projects" />
       <ProjectBrowser />
       <details className="mt-[18px]">
         <summary className="w-fit cursor-pointer py-3 font-medium text-accent">

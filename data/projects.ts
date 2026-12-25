@@ -55,7 +55,6 @@ export const kinds: { id: Kind; label: string }[] = [
 const repo = (name: string) => `https://github.com/JoshFransix/${name}`;
 
 // Shown in this order.
-// TODO: confirm the "built" line on every card.
 export const projects: Project[] = [
   {
     slug: "corniehealth",
@@ -280,7 +279,6 @@ export const projects: Project[] = [
     role: "Senior Frontend Engineer",
     kinds: ["frontend"],
     featured: true,
-    // TODO: confirm the iBloov description.
     summary:
       "Event and ticketing platform for planners, promoters and attendees.",
     built: "The web frontend, with typed components and AWS delivery.",
@@ -296,7 +294,6 @@ export const projects: Project[] = [
     name: "Cloudenly",
     role: "Frontend Engineer",
     kinds: ["frontend"],
-    // TODO: confirm the Cloudenly description.
     summary: "HR, payroll and benefits software for businesses.",
     stack: ["Nuxt", "Vuetify", "AWS", "GA4"],
     links: [{ label: "Live", url: "https://cloudenly.com" }],
@@ -321,16 +318,16 @@ export const projects: Project[] = [
     name: "Arb Bot",
     role: "Backend",
     kinds: ["backend", "web3"],
-    summary: "Trades price gaps between two perpetuals exchanges.",
-    stack: ["C#", "Lighter", "Aster"],
+    summary:
+      "Watches live prices on two perpetuals exchanges and paper trades the gap between them.",
+    stack: ["C#", ".NET", "WebSockets", "Hyperliquid", "Aster", "Lighter"],
     links: [{ label: "Code", url: repo("Arb_Bot") }],
-    // TODO: confirm this diagram, the repo has no README to check it against.
     flow: {
       steps: [
-        { title: "Two exchanges", detail: "Lighter and Aster" },
+        { title: "Live prices", detail: "Aster, Hyperliquid" },
         { title: "Arb Bot", detail: "C#" },
         { title: "Price gap", detail: "wide enough?" },
-        { title: "Orders", detail: "one on each side" },
+        { title: "Paired orders", detail: "simulated fills" },
       ],
       arrows: ["prices", "compare", "trade"],
     },
@@ -346,7 +343,7 @@ export const otherProjects: OtherProject[] = [
     ],
   },
   {
-    name: "Linar Studios",
+    name: "Linar Academy",
     links: [
       { label: "Live", url: "https://linar.ng" },
       { label: "Backend", url: repo("linar-studios-backend") },
