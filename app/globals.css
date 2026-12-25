@@ -9,6 +9,7 @@
   --foreground: #111214;
   --muted: #55585f;
   --border: #e2e4e8;
+  --field-border: #868b95;
   --accent: #2563eb;
   --accent-hover: #1d4fc4;
   --on-accent: #ffffff;
@@ -22,6 +23,7 @@
   --foreground: #eceef1;
   --muted: #a0a5ae;
   --border: #262a30;
+  --field-border: #666c77;
   --accent: #6ba1ff;
   --accent-hover: #8ab5ff;
   --on-accent: #08101f;
@@ -37,6 +39,7 @@
     --foreground: #eceef1;
     --muted: #a0a5ae;
     --border: #262a30;
+    --field-border: #666c77;
     --accent: #6ba1ff;
     --accent-hover: #8ab5ff;
     --on-accent: #08101f;
@@ -83,19 +86,12 @@
   }
 
   .field {
-    @apply mb-2.5 w-full rounded-lg border border-border bg-background px-3 py-[11px] transition-colors hover:border-muted focus:border-accent;
+    @apply mb-2.5 w-full rounded-lg border border-[color:var(--field-border)] bg-background px-3 py-[11px] transition-colors hover:border-muted focus:border-accent;
   }
 
   /* The particles draw the word, so the real one steps back. */
   .swarm-live [data-swarm="word"] {
     opacity: 0;
-  }
-
-  /* Cards are laid out as they come near. The size is a typical card, so the
-     scrollbar barely moves. */
-  .project-card {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 590px;
   }
 
   .flow rect {
