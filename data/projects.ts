@@ -90,6 +90,10 @@ export const projects: Project[] = [
       { label: "Backend", url: repo("letspin-api") },
       { label: "Contracts", url: repo("letspin-contracts") },
     ],
+    shot: {
+      src: "/projects/letspin.webp",
+      alt: "Let'spin, a pixel art arcade cabinet on a neon rooftop",
+    },
     flow: {
       steps: [
         { title: "Players", detail: "fill a room" },
@@ -160,7 +164,7 @@ export const projects: Project[] = [
     kinds: ["frontend", "backend", "web3"],
     featured: true,
     summary:
-      "On-chain registry where agents are listed and every answer can be checked against the one that signed it.",
+      "On-chain registry of agents. Every answer can be signed, so anyone can check who wrote it.",
     built:
       "The Sepolia contract, an indexer that recovers from chain reorgs, the request gateway and the web app.",
     stack: ["Solidity", "Hardhat", "Next.js", "viem", "NestJS", "PostgreSQL"],
@@ -168,6 +172,10 @@ export const projects: Project[] = [
       { label: "Live", url: "https://verichain.joshfransix.work" },
       { label: "Code", url: repo("verichain_nexus") },
     ],
+    shot: {
+      src: "/projects/verichain-nexus.webp",
+      alt: "VeriChain Nexus home page with a glowing ring of linked blocks",
+    },
     flow: {
       steps: [
         { title: "Owner", detail: "registers an agent" },
@@ -248,6 +256,25 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "solana-atlas",
+    name: "Solana Atlas",
+    role: "Design and build",
+    kinds: ["frontend", "web3", "3d"],
+    featured: true,
+    summary: "The Solana glossary as a 3D map of 1,001 linked terms.",
+    built:
+      "The force-directed graph, full-text search, and a panel that walks from one term to the next.",
+    stack: ["Next.js", "three.js", "TypeScript"],
+    links: [
+      { label: "Live", url: "https://solana-atlas.vercel.app" },
+      { label: "Code", url: repo("solana-atlas") },
+    ],
+    shot: {
+      src: "/projects/solana-atlas.webp",
+      alt: "Solana Atlas, a cloud of coloured dots, one for each term",
+    },
+  },
+  {
     slug: "ibloov",
     name: "iBloov",
     role: "Senior Frontend Engineer",
@@ -259,6 +286,10 @@ export const projects: Project[] = [
     built: "The web frontend, with typed components and AWS delivery.",
     stack: ["Nuxt", "TypeScript", "Tailwind CSS", "Vuetify", "AWS"],
     links: [{ label: "Live", url: "https://app.ibloov.com/explore" }],
+    shot: {
+      src: "/projects/ibloov.webp",
+      alt: "iBloov explore page with a search for events by price and date",
+    },
   },
   {
     slug: "cloudenly",
@@ -303,18 +334,6 @@ export const projects: Project[] = [
       ],
       arrows: ["prices", "compare", "trade"],
     },
-  },
-  {
-    slug: "solana-atlas",
-    name: "Solana Atlas",
-    role: "Design and build",
-    kinds: ["frontend", "web3", "3d"],
-    summary: "The Solana glossary as a 3D map of 1,001 linked terms.",
-    stack: ["Next.js", "three.js", "TypeScript"],
-    links: [
-      { label: "Live", url: "https://solana-atlas.vercel.app" },
-      { label: "Code", url: repo("solana-atlas") },
-    ],
   },
 ];
 

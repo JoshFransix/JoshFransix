@@ -1,8 +1,7 @@
-import { kinds, otherProjects, projects } from "@/data/projects";
+import { kinds, otherProjects } from "@/data/projects";
 import { SectionHeading } from "../SectionHeading";
-import { ProjectCard } from "./ProjectCard";
+import { ProjectBrowser } from "./ProjectBrowser";
 import { ProjectLinks } from "./ProjectLinks";
-import { ProjectRow } from "./ProjectRow";
 
 export function Projects() {
   return (
@@ -12,20 +11,7 @@ export function Projects() {
         <span key={id} id={`projects-${id}`} className="absolute top-0" />
       ))}
       <SectionHeading number="03." title="Projects" />
-      <div className="mt-6 grid gap-5 md:grid-cols-2">
-        {projects
-          .filter(({ featured }) => featured)
-          .map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-      </div>
-      <ul className="mt-7 border-t border-border">
-        {projects
-          .filter(({ featured }) => !featured)
-          .map((project) => (
-            <ProjectRow key={project.slug} project={project} />
-          ))}
-      </ul>
+      <ProjectBrowser />
       <details className="mt-[18px]">
         <summary className="w-fit cursor-pointer py-3 font-medium text-accent">
           Other projects

@@ -1,0 +1,85 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { kinds, projects } from "@/data/projects";
+import { ProjectCard } from "./ProjectCard";
+import { ProjectFilter, type Filter } from "./ProjectFilter";
+import { ProjectRow } from "./ProjectRow";
+
+const hashFor = (filter: Filter) =>
+  filter === "all" ? "#projects" : `#projects-${filter}`;
+
+/** Null when the hash points at another part of the page. */
+function filterFromHash(hash: string): Filter | null {
+  if (hash === "#projects") return "all";
+  return kinds.find(({ id }) => hash === hashFor(id))?.id ?? null;
+}
+
+export function ProjectBrowser() {
+  const [filter, setFilter] = useState<Filter>("all");
+  const [announcement, setAnnouncement] = useState("");
+  const results = useRef<HTMLDivElement>(null);
+  const shown = useRef<Filter>("all");
+
+  const visible = projects.filter(
+    ({ kinds }) => filter === "all" || kinds.includes(filter),
+  );
+  const cards = visible.filter(({ featured }) => featured);
+  const rows = visible.filter(({ featured }) => !featured);
+
+  useEffect(() => {
+    const follow = () => {
+      const next = filterFromHash(window.location.hash);
+      if (next) setFilter(next);
+    };
+    follow();
+    window.addEventListener("hashchange", follow);
+    return () => window.removeEventListener("hashchange", follow);
+  }, []);
+
+  useEffect(() => {
+    if (shown.current === filter) return;
+    shown.current = filter;
+    const label = kinds.find(({ id }) => id === filter)?.label;
+    setAnnouncement(
+      `Showing ${visible.length} ${label ? `${label} ` : ""}projects`,
+    );
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    results.current?.animate(
+      [
+        { opacity: 0, transform: "translateY(10px)" },
+        { opacity: 1, transform: "none" },
+      ],
+      { duration: 350, easing: "ease-out" },
+    );
+  }, [filter, visible.length]);
+
+  const choose = (next: Filter) => {
+    setFilter(next);
+    window.history.replaceState(window.history.state, "", hashFor(next));
+  };
+
+  return (
+    <>
+      <ProjectFilter value={filter} onChange={choose} />
+      <p role="status" className="sr-only">
+        {announcement}
+      </p>
+      <div ref={results}>
+        <div className="grid gap-5 md:grid-cols-2">
+          {cards.map((project) => (
+            <ProjectCard key={project.slug} project={project} />
+          ))}
+        </div>
+        {rows.length > 0 && (
+          <ul className="mt-7 border-t border-border">
+            {rows.map((project) => (
+              <ProjectRow key={project.slug} project={project} />
+            ))}
+          </ul>
+        )}
+      </div>
+    </>
+  );
+}
