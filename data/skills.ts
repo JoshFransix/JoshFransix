@@ -1,57 +1,53 @@
-export interface SkillGroup {
-  category: string;
-  skills: string[];
-}
+import type { Kind } from "./projects";
 
-export const skills: SkillGroup[] = [
+export const skills: { kind: Kind; tools: string[] }[] = [
   {
-    category: "Frontend",
-    skills: [
+    kind: "frontend",
+    tools: [
       "React",
       "Next.js",
-      "Vue.js",
-      "Nuxt.js",
+      "Vue",
+      "Nuxt",
       "TypeScript",
-      "JavaScript",
-      "HTML5",
-      "CSS3",
       "Tailwind CSS",
       "Sass",
       "Vuetify",
-      "Framer Motion",
       "GSAP",
+      "Framer Motion",
     ],
   },
   {
-    category: "Backend",
-    skills: [
+    kind: "backend",
+    tools: [
       "Node.js",
       "Express",
       "NestJS",
-      "REST APIs",
+      "REST",
       "GraphQL",
       "PostgreSQL",
       "MongoDB",
       "Prisma",
-      "Redis"
+      "Redis",
+      "Docker",
+      "AWS",
     ],
   },
   {
-    category: "Tools & Infrastructure",
-    skills: [
-      "Git",
-      "Webpack",
-      "Vite",
-      "Docker",
-      "AWS",
-      "Vercel",
-      "Netlify",
-      "WordPress",
-      "Salesforce",
+    kind: "web3",
+    tools: [
+      "Solidity",
+      "Hardhat",
+      "Foundry",
+      "wagmi",
+      "viem",
+      "OpenZeppelin",
+      "Chainlink VRF",
+      "Sign-In with Ethereum",
+      "EIP-712",
     ],
   },
-  // {
-  //   category: 'Blockchain',
-  //   skills: ['Solidity', 'Smart Contracts', 'Web3.js'],
-  // },
+  {
+    kind: "3d",
+    tools: ["three.js", "React Three Fiber", "GLSL shaders", "Theatre.js"],
+  },
 ];

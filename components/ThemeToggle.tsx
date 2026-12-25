@@ -1,50 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
-import { getTheme, setTheme, type Theme } from "@/lib/theme";
-import { cn } from "@/lib/utils";
+function toggleTheme() {
+  const { classList } = document.documentElement;
+  const dark =
+    classList.contains("dark") ||
+    (!classList.contains("light") &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches);
+  const next = dark ? "light" : "dark";
+
+  classList.remove("dark", "light");
+  classList.add(next);
+  try {
+    localStorage.setItem("theme", next);
+  } catch {
+    // Storage can be blocked. The theme still changes for this visit.
+  }
+}
 
 export function ThemeToggle() {
-  const [theme, setThemeState] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setThemeState(getTheme());
-    setMounted(true);
-  }, []);
-
-  const toggleTheme = () => {
-    const newTheme = theme === "dark" ? "light" : "dark";
-    setTheme(newTheme);
-    setThemeState(newTheme);
-  };
-
-  if (!mounted) {
-    return (
-      <button
-        className="p-2 rounded-lg hover:bg-gray-800 transition-colors"
-        aria-label="Toggle theme"
-      >
-        <Moon className="w-5 h-5" />
-      </button>
-    );
-  }
-
   return (
     <button
+      type="button"
       onClick={toggleTheme}
-      className={cn(
-        "p-2 rounded-full transition-el",
-        "hover:bg-gray-300 dark:hover:bg-gray-700",
-      )}
-      aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      aria-label="Switch between light and dark"
+      className="grid h-11 w-11 place-items-center rounded-lg transition-colors hover:bg-tint"
     >
-      {theme === "dark" ? (
-        <Sun className="w-5 h-5 text-foreground" />
-      ) : (
-        <Moon className="w-5 h-5 text-foreground" />
-      )}
+      <svg
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="4.5" />
+        <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+      </svg>
     </button>
   );
 }

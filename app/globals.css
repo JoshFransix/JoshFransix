@@ -3,56 +3,146 @@
 @tailwind utilities;
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #e5e5e5;
-  --accent: #3b82f6;
-  --muted: #737373;
-  --border: #262626;
-}
-
-.dark {
-  --background: #0a0a0a;
-  --foreground: #e5e5e5;
-  --accent: #3b82f6;
-  --muted: #737373;
-  --border: #262626;
-}
-
-.light {
+  color-scheme: light;
   --background: #fafafa;
-  --foreground: #171717;
+  --card: #ffffff;
+  --foreground: #111214;
+  --muted: #55585f;
+  --border: #e2e4e8;
   --accent: #2563eb;
-  --muted: #737373;
-  --border: #e5e5e5;
+  --accent-hover: #1d4fc4;
+  --on-accent: #ffffff;
+  --tint: rgba(37, 99, 235, 0.07);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+:root.dark {
+  color-scheme: dark;
+  --background: #0b0c0e;
+  --card: #121417;
+  --foreground: #eceef1;
+  --muted: #a0a5ae;
+  --border: #262a30;
+  --accent: #6ba1ff;
+  --accent-hover: #8ab5ff;
+  --on-accent: #08101f;
+  --tint: rgba(107, 161, 255, 0.1);
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background-color: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans);
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  transition:
-    background-color 0.3s ease,
-    color 0.3s ease;
-}
-
-@layer utilities {
-  .text-balance {
-    text-wrap: balance;
+/* Follows the device until the visitor picks a theme. */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    color-scheme: dark;
+    --background: #0b0c0e;
+    --card: #121417;
+    --foreground: #eceef1;
+    --muted: #a0a5ae;
+    --border: #262a30;
+    --accent: #6ba1ff;
+    --accent-hover: #8ab5ff;
+    --on-accent: #08101f;
+    --tint: rgba(107, 161, 255, 0.1);
   }
 }
 
-.transition-el {
-  transition: all 0.3s ease-in-out;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 60px;
+  }
+
+  body {
+    @apply overflow-x-clip bg-background font-sans text-foreground antialiased transition-colors duration-300;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    @apply rounded outline outline-2 outline-offset-[3px] outline-accent;
+  }
+}
+
+@layer components {
+  .page-section {
+    @apply relative mx-auto max-w-page px-4 pt-[clamp(56px,8vw,104px)] md:px-6;
+  }
+
+  .button {
+    @apply inline-flex min-h-[44px] items-center justify-center rounded-lg px-5 text-[15px] font-medium transition duration-200 active:scale-[0.97];
+  }
+
+  .button-primary {
+    @apply button bg-accent text-on-accent hover:bg-accent-hover;
+  }
+
+  .button-outline {
+    @apply button border border-border bg-card hover:border-accent;
+  }
+
+  .field {
+    @apply mb-2.5 w-full rounded-lg border border-border bg-background px-3 py-[11px] transition-colors hover:border-muted focus:border-accent;
+  }
+
+  .flow rect {
+    fill: var(--card);
+    stroke: var(--border);
+    stroke-width: 1.5;
+  }
+
+  .flow-title {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    fill: var(--foreground);
+  }
+
+  .flow-detail {
+    font-size: 15px;
+    fill: var(--muted);
+  }
+
+  .flow-note {
+    font-size: 14.5px;
+    fill: var(--accent);
+  }
+
+  .flow-wire {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.8;
+    stroke-dasharray: 5 5;
+  }
+
+  .flow-tip {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.4;
+  }
+
+  .project-card:hover .flow-wire,
+  details[open] > .flow .flow-wire {
+    animation: flow-run 0.7s linear infinite;
+  }
+}
+
+@keyframes flow-run {
+  to {
+    stroke-dashoffset: -10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

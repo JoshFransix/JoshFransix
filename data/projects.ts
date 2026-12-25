@@ -1,370 +1,360 @@
+export type Kind = "frontend" | "backend" | "web3" | "3d";
+
 export interface ProjectLink {
   label: string;
   url: string;
-  icon: string;
+}
+
+export interface Shot {
+  /** 16:10 image in public/projects, 1280 x 800. */
+  src: string;
+  alt: string;
+  /** CSS object-position, when the top of the image is not the part to keep. */
+  position?: string;
+}
+
+export interface FlowStep {
+  title: string;
+  detail: string;
+}
+
+export interface Flow {
+  steps: [FlowStep, FlowStep, FlowStep, FlowStep];
+  /** Labels on the arrows between steps. A fourth one joins the last step to the first. */
+  arrows: [string, string, string] | [string, string, string, string];
 }
 
 export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  role?: string;
-  techStack: string[];
-  links: ProjectLink[];
+  slug: string;
+  name: string;
+  role: string;
+  kinds: Kind[];
+  /** Featured projects get a card, the rest a row. */
   featured?: boolean;
+  summary: string;
+  built?: string;
+  stack: string[];
+  links: ProjectLink[];
+  note?: string;
+  shot?: Shot;
+  flow?: Flow;
 }
 
+export interface OtherProject {
+  name: string;
+  links: ProjectLink[];
+}
+
+export const kinds: { id: Kind; label: string }[] = [
+  { id: "frontend", label: "Frontend" },
+  { id: "backend", label: "Backend" },
+  { id: "web3", label: "Web3" },
+  { id: "3d", label: "3D" },
+];
+
+const repo = (name: string) => `https://github.com/JoshFransix/${name}`;
+
+// Shown in this order.
+// TODO: confirm the "built" line on every card.
 export const projects: Project[] = [
   {
-    id: "ibloov",
-    title: "iBloov",
-    description:
-      "An event & ticketing platform that connects event planners, promoters, and attendees on one unified platform. Built with modern web technologies for scalability and performance.",
-    role: "Senior Frontend Engineer",
-    techStack: [
-      "Nuxt.js",
-      "TypeScript",
-      "Tailwind CSS",
-      "AWS",
-      "Vuetify",
-      "Smartlook",
-    ],
-    links: [
-      {
-        label: "Live Demo",
-        url: "https://ibloov.com",
-        icon: "external-link",
-      },
-    ],
-    featured: true,
-  },
-  {
-    id: "pollsensei",
-    title: "Pollsensei",
-    description:
-      "AI-powered survey and research platform that helps users create engaging surveys and analyze meaningful data with intelligent automation.",
-    role: "Frontend Software Engineer",
-    techStack: [
-      "WordPress",
-      "jQuery",
-      "AJAX",
-      "Next.js",
-      "Shadcn UI",
-      "Framer",
-      "Microsoft Clarity",
-    ],
-    links: [
-      {
-        label: "Launch Site",
-        url: "https://launch.pollsensei.ai",
-        icon: "external-link",
-      },
-      {
-        label: "Live Demo",
-        url: "https://pollsensei.ai/",
-        icon: "external-link",
-      },
-    ],
-    featured: true,
-  },
-  {
-  id: "cloudenly",
-  title: "Cloudenly",
-  description:
-    "A cloud-based business and analytics platform that helps organizations manage operations, monitor performance metrics, and gain actionable insights through data-driven dashboards and reporting tools.",
-  role: "Frontend Engineer",
-  techStack: [
-    "Nuxt.js",
-    "Vue.js",
-    "Vuetify",
-    "Google Analytics (GA4)",
-    "Google Tag Manager",
-    "AWS (S3, CloudFront)",
-    "Webpack"
-  ],
-  links: [
-    {
-      label: "Live Platform",
-      url: "https://cloudenly.com",
-      icon: "external-link",
-    },
-  ],
-  featured: true,
-},
-  {
-    id: "corniehealth",
-    title: "CornieHealth",
-    description:
-      "A healthcare platform that helps users locate and access top-tier health services. Features online appointment booking, transaction management, and seamless service delivery.",
+    slug: "corniehealth",
+    name: "CornieHealth",
     role: "Senior Frontend Developer",
-    techStack: ["Nuxt.js", "TypeScript", "Tailwind CSS", "AWS"],
-    links: [
-      {
-        label: "Live Demo",
-        url: "https://corniehealth.com",
-        icon: "external-link",
-      },
-    ],
+    kinds: ["frontend"],
     featured: true,
+    summary:
+      "Find a doctor or health service, book the appointment and pay for it.",
+    built: "The patient-facing frontend: search, online booking and payments.",
+    stack: ["Nuxt", "TypeScript", "Tailwind CSS", "AWS"],
+    links: [{ label: "Live", url: "https://corniehealth.com" }],
+    shot: {
+      src: "/projects/corniehealth.webp",
+      alt: "CornieHealth home page with a search for doctors by name and city",
+    },
   },
   {
-    id: "linar-studios",
-    title: "Linar Studios",
-    description:
-      "Showcase platform for a leading African 3D animation studio specializing in bringing indigenous African stories to life. Includes a full-featured admin system for managing blog content, portfolio pieces, and studio information with a modern, responsive frontend and robust backend API.",
-    role: "Full Stack Developer",
-    techStack: ["Next.js", "Tailwind CSS", "Framer", "NestJS", "PostgreSQL"],
+    slug: "letspin",
+    name: "Let'spin",
+    role: "Full-stack and Solidity",
+    kinds: ["frontend", "backend", "web3"],
+    featured: true,
+    summary:
+      "Multiplayer wheel game on an arcade cabinet. Chainlink picks the winner on chain and the contract pays them.",
+    built:
+      "All three parts: the Solidity contract with refunds and retries, the NestJS indexer with live rooms, and the arcade frontend.",
+    stack: ["Solidity", "Chainlink VRF", "NestJS", "PostgreSQL", "React", "wagmi"],
     links: [
-      {
-        label: "Live Demo",
-        url: "https://www.linarstudios.com/",
-        icon: "external-link",
-      },
-      {
-        label: "Backend",
-        url: "https://github.com/JoshFransix/linar-studios-backend",
-        icon: "github",
-      },
+      { label: "Live", url: "https://letspin.joshfransix.work" },
+      { label: "Frontend", url: repo("letspin-web") },
+      { label: "Backend", url: repo("letspin-api") },
+      { label: "Contracts", url: repo("letspin-contracts") },
     ],
-    featured: false,
+    flow: {
+      steps: [
+        { title: "Players", detail: "fill a room" },
+        { title: "Contract", detail: "Solidity, Sepolia" },
+        { title: "Chainlink VRF", detail: "random number" },
+        { title: "Winner", detail: "paid by the contract" },
+      ],
+      arrows: ["stake", "ask", "result"],
+    },
   },
   {
-    id: "webonix",
-    title: "Webonix",
-    description:
-      "Real-time web performance monitoring observatory that tracks Core Web Vitals including LCP, INP, CLS, FCP, and TTFB. Features live metrics updates via WebSocket, historical analytics, performance charts, and customizable alert thresholds.",
+    slug: "hood-cabals",
+    name: "Hood Cabals",
+    role: "Full-stack and Web3",
+    kinds: ["frontend", "backend", "web3"],
+    featured: true,
+    summary:
+      "Trading bot and site for an NFT community. Holders unlock private rooms and lower fees by signing in with a wallet.",
+    built:
+      "The Telegram bot, token risk scans, trading on Solana, EVM, TON, Sui and Tron, and the landing site.",
+    stack: ["TypeScript", "grammY", "viem", "Solana web3.js", "Nuxt"],
+    links: [{ label: "Live", url: "https://hoodcabals.art" }],
+    note: "Private code",
+    shot: {
+      src: "/projects/hood-cabals.webp",
+      alt: "Hood Cabals landing page with a hooded figure in neon green",
+    },
+    flow: {
+      steps: [
+        { title: "Holder", detail: "signs with a wallet" },
+        { title: "Telegram bot", detail: "counts their NFTs" },
+        { title: "Tier", detail: "rooms and lower fees" },
+        { title: "Scan and trade", detail: "five kinds of chain" },
+      ],
+      arrows: ["link", "unlock", "use"],
+    },
+  },
+  {
+    slug: "bluledger",
+    name: "BluLedger",
     role: "Full-stack Engineer",
-    techStack: [
-      "React",
-      "TypeScript",
-      "Vite",
-      "Socket.io",
-      "Zustand",
-      "Recharts",
-      "NestJS",
-      "Tailwind CSS",
-    ],
-    links: [
-      {
-        label: "Live Demo",
-        url: "https://webonix-frontend.vercel.app/",
-        icon: "external-link",
-      },
-      {
-        label: "Frontend",
-        url: "https://github.com/JoshFransix/webonix-frontend",
-        icon: "github",
-      },
-      {
-        label: "Backend",
-        url: "https://github.com/JoshFransix/webonix-backend",
-        icon: "github",
-      },
-    ],
-    featured: false,
-  },
-  {
-    id: "ydev-academy",
-    title: "Ydev Academy",
-    description:
-      "Ed-tech platform helping Africans capture global tech opportunities through world-class education and skill development programs.",
-    role: "Frontend Developer",
-    techStack: ["React", "JavaScript", "Tailwind CSS"],
-    links: [
-      {
-        label: "Live Demo",
-        url: "https://www.ydev.academy/home",
-        icon: "external-link",
-      },
-    ],
-    featured: false,
-  },
-  {
-    id: "bluledger",
-    title: "BluLedger",
-    description:
-      "A comprehensive financial management system with multi-tenant support for organizations. Features include account management, transaction tracking, automated balance calculations, and secure JWT authentication with refresh token rotation.",
-    role: "Full-stack Engineer",
-    techStack: [
-      "Next.js",
-      "TypeScript",
-      "TanStack Query",
-      "Tailwind CSS",
-      "NestJS",
-      "Prisma",
-      "PostgreSQL",
-    ],
-    links: [
-      {
-        label: "Live Demo",
-        url: "https://bluledger.vercel.app/",
-        icon: "external-link",
-      },
-      {
-        label: "Frontend",
-        url: "https://github.com/JoshFransix/bluledger",
-        icon: "github",
-      },
-      {
-        label: "Backend",
-        url: "https://github.com/JoshFransix/bluledger-backend",
-        icon: "github",
-      },
-    ],
+    kinds: ["frontend", "backend"],
     featured: true,
+    summary:
+      "Bookkeeping for organisations: accounts, transactions and running balances.",
+    built:
+      "Both sides. Multi-tenant API, automatic balance calculation, JWT login with refresh token rotation.",
+    stack: ["Next.js", "TanStack Query", "NestJS", "Prisma", "PostgreSQL"],
+    links: [
+      { label: "Live", url: "https://bluledger.vercel.app" },
+      { label: "Frontend", url: repo("bluledger") },
+      { label: "Backend", url: repo("bluledger-backend") },
+    ],
+    flow: {
+      steps: [
+        { title: "Next.js app", detail: "TanStack Query" },
+        { title: "NestJS API", detail: "JWT, tenant checks" },
+        { title: "Balances", detail: "updated per entry" },
+        { title: "PostgreSQL", detail: "through Prisma" },
+      ],
+      arrows: ["request", "entry", "save"],
+    },
   },
   {
-    id: "jovalink",
-    title: "Jovalink",
-    description:
-      "Marketplace platform connecting users with indigenous vendors for products and services. Features fast, seamless service delivery.",
-    role: "Full-stack Developer",
-    techStack: ["WordPress", "jQuery", "REST API"],
-    links: [
-      {
-        label: "Live Demo",
-        url: "https://jovalink.shop",
-        icon: "external-link",
-      },
-    ],
-    featured: false,
-  },
-  // {
-  //   id: "prime-telecoms",
-  //   title: "Prime Telecoms",
-  //   description:
-  //     "Telecom services platform providing airtime top-up, data subscription, and related services for users.",
-  //   role: "Full-stack Developer",
-  //   techStack: ["Nuxt.js", "Vuetify", "Tailwind CSS", "NestJS", "MongoDB"],
-  //   links: [
-  //     {
-  //       label: "Live Demo",
-  //       url: "https://prime-telecoms.onrender.com",
-  //       icon: "external-link",
-  //     },
-  //   ],
-  //   featured: true,
-  // },
-  {
-    id: "jotloom",
-    title: "JotLoom",
-    description:
-      "A sleek and user-friendly web application for capturing and organizing thoughts, tasks, and ideas effortlessly.",
-    role: "Full-stack Developer",
-    techStack: ["Nuxt.js", "Vuetify", "Tailwind CSS", "Pinia", "EmailJS", "NestJS","PostgreSQL"],
-    links: [
-      {
-        label: "Live Demo",
-        url: "https://jotloom.netlify.app",
-        icon: "external-link",
-      },
-      {
-        label: "Frontend",
-        url: "https://github.com/JoshFransix/Jotloom",
-        icon: "github",
-      },
-      {
-        label: "Backend",
-        url: "https://github.com/JoshFransix/Jotloom-backend",
-        icon: "github",
-      },
-    ],
+    slug: "verichain-nexus",
+    name: "VeriChain Nexus",
+    role: "Full-stack and Solidity",
+    kinds: ["frontend", "backend", "web3"],
     featured: true,
+    summary:
+      "On-chain registry where agents are listed and every answer can be checked against the one that signed it.",
+    built:
+      "The Sepolia contract, an indexer that recovers from chain reorgs, the request gateway and the web app.",
+    stack: ["Solidity", "Hardhat", "Next.js", "viem", "NestJS", "PostgreSQL"],
+    links: [
+      { label: "Live", url: "https://verichain.joshfransix.work" },
+      { label: "Code", url: repo("verichain_nexus") },
+    ],
+    flow: {
+      steps: [
+        { title: "Owner", detail: "registers an agent" },
+        { title: "AgentRegistry", detail: "Solidity, Sepolia" },
+        { title: "NestJS API", detail: "indexer and gateway" },
+        { title: "Web app", detail: "checks signatures" },
+      ],
+      arrows: ["register", "events", "answers"],
+    },
   },
   {
-    id: "flex-it",
-    title: "iBloov flex-it",
-    description:
-      "Real-time donation and fundraising platform that gamifies event contributions through live leaderboards and cashless gifting. Enables users to collect funds instantly via QR code scanning with instant payouts, bank-level security, and competitive rankings.",
-    role: "Frontend Developer",
-    techStack: ["Next.js", "Lucide", "Tailwind CSS", "Typescript", "Framer", "Radix UI", "Zustand"],
+    slug: "foundry",
+    name: "Foundry",
+    role: "Design and build",
+    kinds: ["frontend", "backend", "web3", "3d"],
+    featured: true,
+    summary:
+      "Mint an NFT by casting it in bronze. Pick a mould and the crucible pours.",
+    built:
+      "The contract, the indexer, the 3D workshop, and a pour that lasts as long as the network takes to confirm.",
+    stack: ["Solidity", "React Three Fiber", "Theatre.js", "Next.js", "NestJS"],
     links: [
-      {
-        label: "Live Demo",
-        url: "https://flex.ibloov.com",
-        icon: "external-link",
-      },
+      { label: "Live", url: "https://foundry.joshfransix.work" },
+      { label: "Code", url: repo("foundry") },
     ],
-    featured: false,
+    shot: {
+      src: "/projects/foundry.webp",
+      alt: "Foundry, a dark 3D workshop lit by an open furnace",
+    },
+    flow: {
+      steps: [
+        { title: "Wallet", detail: "signs the mint" },
+        { title: "Contract", detail: "Base Sepolia" },
+        { title: "3D cast", detail: "pours, then stamped" },
+        { title: "Shelf", detail: "recent casts" },
+      ],
+      arrows: ["mint", "confirm", "index"],
+    },
   },
   {
-    id: "github-finder",
-    title: "GitHub Finder",
-    description:
-      "Web application for fetching and displaying GitHub user profiles, including stats, repositories, and interaction data.",
-    techStack: ["JavaScript", "HTML", "CSS"],
+    slug: "cone-ten",
+    name: "Cone Ten",
+    role: "Design and build",
+    kinds: ["frontend", "3d"],
+    featured: true,
+    summary:
+      "A pottery studio in the browser. Throw a pot, glaze it, fire it and keep it on a shelf.",
+    built:
+      "All of it: the clay, the baked room, the browser-made sound and links that carry a pot with no server.",
+    stack: ["Next.js", "React Three Fiber", "GLSL", "Theatre.js"],
     links: [
-      {
-        label: "Frontend",
-        url: "https://github.com/JoshFransix/githubFinder",
-        icon: "github",
-      },
-      {
-        label: "Live Demo",
-        url: "https://findgit-user.netlify.app",
-        icon: "external-link",
-      },
+      { label: "Live", url: "https://coneten.joshfransix.work" },
+      { label: "Code", url: repo("cone-ten") },
     ],
-    featured: false,
+    shot: {
+      src: "/projects/cone-ten.webp",
+      alt: "Cone Ten, a 3D pottery studio with a wheel by a window at dusk",
+    },
   },
-  // {
-  //   id: "expense-tracker",
-  //   title: "Expense Tracker",
-  //   description:
-  //     "React-based expense tracking application for managing and calculating personal expenses with an intuitive interface.",
-  //   techStack: ["React", "JavaScript"],
-  //   links: [
-  //     {
-  //       label: "Frontend",
-  //       url: "https://github.com/JoshFransix/Expense-Tracker",
-  //       icon: "github",
-  //     },
-  //     {
-  //       label: "Live Demo",
-  //       url: "https://josh-expense-tracker.netlify.app",
-  //       icon: "external-link",
-  //     },
-  //   ],
-  //   featured: false,
-  // },
-  // {
-  //   id: "youcommerce",
-  //   title: "YouCommerce",
-  //   description:
-  //     "E-commerce platform providing access to various unique products with a modern shopping experience.",
-  //   techStack: ["React", "Node.js"],
-  //   links: [
-  //     {
-  //       label: "Frontend",
-  //       url: "https://github.com/JoshFransix/you-commerce",
-  //       icon: "github",
-  //     },
-  //     {
-  //       label: "Live Demo",
-  //       url: "https://you-commerce.onrender.com",
-  //       icon: "external-link",
-  //     },
-  //   ],
-  //   featured: false,
-  // },
-  // {
-  //   id: "word-beater",
-  //   title: "Word Beater",
-  //   description:
-  //     "Typing speed test application that challenges users to type given words as fast as possible within a time limit.",
-  //   techStack: ["JavaScript", "HTML", "CSS"],
-  //   links: [
-  //     {
-  //       label: "Frontend",
-  //       url: "https://github.com/JoshFransix/speed_type",
-  //       icon: "github",
-  //     },
-  //     {
-  //       label: "Live Demo",
-  //       url: "https://joshspeedtype.netlify.app",
-  //       icon: "external-link",
-  //     },
-  //   ],
-  //   featured: false,
-  // },
+  {
+    slug: "resonance",
+    name: "Resonance",
+    role: "Design and build",
+    kinds: ["frontend", "3d"],
+    featured: true,
+    summary:
+      "Product configurator for a pair of headphones: turn them, open them up, change the finish.",
+    built:
+      "Exploded, wireframe and x-ray views, a live material editor and a part-by-part inspector.",
+    stack: ["React Three Fiber", "TypeScript", "GSAP", "Zustand"],
+    links: [
+      { label: "Live", url: "https://resonancee.vercel.app" },
+      { label: "Code", url: repo("resonance") },
+    ],
+    shot: {
+      src: "/projects/resonance.webp",
+      alt: "Resonance, silver 3D headphones beside a panel of view and material controls",
+    },
+  },
+  {
+    slug: "ibloov",
+    name: "iBloov",
+    role: "Senior Frontend Engineer",
+    kinds: ["frontend"],
+    featured: true,
+    // TODO: confirm the iBloov description.
+    summary:
+      "Event and ticketing platform for planners, promoters and attendees.",
+    built: "The web frontend, with typed components and AWS delivery.",
+    stack: ["Nuxt", "TypeScript", "Tailwind CSS", "Vuetify", "AWS"],
+    links: [{ label: "Live", url: "https://app.ibloov.com/explore" }],
+  },
+  {
+    slug: "cloudenly",
+    name: "Cloudenly",
+    role: "Frontend Engineer",
+    kinds: ["frontend"],
+    // TODO: confirm the Cloudenly description.
+    summary: "HR, payroll and benefits software for businesses.",
+    stack: ["Nuxt", "Vuetify", "AWS", "GA4"],
+    links: [{ label: "Live", url: "https://cloudenly.com" }],
+    shot: { src: "/projects/cloudenly.webp", alt: "Cloudenly home page" },
+  },
+  {
+    slug: "jotloom",
+    name: "JotLoom",
+    role: "Full-stack Developer",
+    kinds: ["frontend", "backend"],
+    summary: "Notes, tasks and ideas in one place.",
+    stack: ["Nuxt", "Vuetify", "NestJS", "PostgreSQL"],
+    links: [
+      { label: "Live", url: "https://jotloom.netlify.app" },
+      { label: "Frontend", url: repo("Jotloom") },
+      { label: "Backend", url: repo("Jotloom-backend") },
+    ],
+    shot: { src: "/projects/jotloom.webp", alt: "JotLoom home page" },
+  },
+  {
+    slug: "arb-bot",
+    name: "Arb Bot",
+    role: "Backend",
+    kinds: ["backend", "web3"],
+    summary: "Trades price gaps between two perpetuals exchanges.",
+    stack: ["C#", "Lighter", "Aster"],
+    links: [{ label: "Code", url: repo("Arb_Bot") }],
+    // TODO: confirm this diagram, the repo has no README to check it against.
+    flow: {
+      steps: [
+        { title: "Two exchanges", detail: "Lighter and Aster" },
+        { title: "Arb Bot", detail: "C#" },
+        { title: "Price gap", detail: "wide enough?" },
+        { title: "Orders", detail: "one on each side" },
+      ],
+      arrows: ["prices", "compare", "trade"],
+    },
+  },
+  {
+    slug: "solana-atlas",
+    name: "Solana Atlas",
+    role: "Design and build",
+    kinds: ["frontend", "web3", "3d"],
+    summary: "The Solana glossary as a 3D map of 1,001 linked terms.",
+    stack: ["Next.js", "three.js", "TypeScript"],
+    links: [
+      { label: "Live", url: "https://solana-atlas.vercel.app" },
+      { label: "Code", url: repo("solana-atlas") },
+    ],
+  },
 ];
+
+export const otherProjects: OtherProject[] = [
+  {
+    name: "Stake Smart",
+    links: [
+      { label: "Live", url: "https://stake-smart.vercel.app" },
+      { label: "Code", url: repo("stake-smart") },
+    ],
+  },
+  {
+    name: "Linar Studios",
+    links: [
+      { label: "Live", url: "https://linar.ng" },
+      { label: "Backend", url: repo("linar-studios-backend") },
+    ],
+  },
+  {
+    name: "Webonix",
+    links: [
+      { label: "Live", url: "https://webonix-frontend.vercel.app" },
+      { label: "Frontend", url: repo("webonix-frontend") },
+      { label: "Backend", url: repo("webonix-backend") },
+    ],
+  },
+  {
+    name: "iBloov flex-it",
+    links: [{ label: "Live", url: "https://flex.ibloov.com" }],
+  },
+  // TODO: put the ydev.academy link back once its certificate is fixed.
+  { name: "Ydev Academy", links: [] },
+  {
+    name: "GitHub Finder",
+    links: [
+      { label: "Live", url: "https://findgit-user.netlify.app" },
+      { label: "Code", url: repo("githubFinder") },
+    ],
+  },
+];
+
+export const countByKind = (kind: Kind) =>
+  projects.filter((project) => project.kinds.includes(kind)).length;
