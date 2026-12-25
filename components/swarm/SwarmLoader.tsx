@@ -5,14 +5,6 @@ import { useEffect, useState } from "react";
 
 const Swarm = dynamic(() => import("./Swarm"), { ssr: false });
 
-const hasWebGL = () => {
-  try {
-    return Boolean(document.createElement("canvas").getContext("webgl2"));
-  } catch {
-    return false;
-  }
-};
-
 /** Brings the particles in once the page has loaded and gone quiet. */
 export function SwarmLoader() {
   const [ready, setReady] = useState(false);
@@ -27,11 +19,11 @@ export function SwarmLoader() {
   }, []);
 
   useEffect(() => {
-    if (reduced) return;
+    if (reduced || !("WebGL2RenderingContext" in window)) return;
     let cancelled = false;
     const start = async () => {
       await document.fonts.ready;
-      if (!cancelled && hasWebGL()) setReady(true);
+      if (!cancelled) setReady(true);
     };
     const whenQuiet = () => {
       if ("requestIdleCallback" in window) {

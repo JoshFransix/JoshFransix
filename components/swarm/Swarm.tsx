@@ -8,11 +8,13 @@ export default function Swarm() {
 
   useEffect(() => {
     if (!canvas.current) return;
-    try {
-      return createSwarm(canvas.current);
-    } catch {
-      // No usable WebGL. The page is complete without the swarm.
-    }
+    // Without a context the page is complete as it stands.
+    const context = canvas.current.getContext("webgl2", {
+      antialias: false,
+      depth: false,
+      powerPreference: "low-power",
+    });
+    if (context) return createSwarm(context);
   }, []);
 
   return (

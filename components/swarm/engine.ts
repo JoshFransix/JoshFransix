@@ -59,15 +59,11 @@ const projectAt = (target: EventTarget | null) =>
     ? target.closest<HTMLElement>('[data-swarm="card"], [data-swarm="row"]')
     : null;
 
-/** Starts the swarm on a canvas and returns a function that removes it. */
-export function createSwarm(canvas: HTMLCanvasElement) {
+/** Starts the swarm on a page canvas and returns a function that removes it. */
+export function createSwarm(context: WebGL2RenderingContext) {
+  const canvas = context.canvas as HTMLCanvasElement;
   const root = document.documentElement;
-  const renderer = new WebGLRenderer({
-    canvas,
-    alpha: true,
-    antialias: false,
-    powerPreference: "low-power",
-  });
+  const renderer = new WebGLRenderer({ canvas, context });
   const finePointer = window.matchMedia(
     "(hover: hover) and (pointer: fine)",
   ).matches;
@@ -148,7 +144,8 @@ export function createSwarm(canvas: HTMLCanvasElement) {
     camera.bottom = height;
     camera.updateProjectionMatrix();
     material.uniforms.density.value = density;
-    draw();
+    // Resizing clears the canvas. The very first draw waits for its own frame.
+    if (lastFrame) draw();
     wake();
   };
 

@@ -88,7 +88,14 @@
 
   /* The particles draw the word, so the real one steps back. */
   .swarm-live [data-swarm="word"] {
-    opacity: 0.13;
+    opacity: 0;
+  }
+
+  /* Cards are laid out as they come near. The size is a typical card, so the
+     scrollbar barely moves. */
+  .project-card {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 590px;
   }
 
   .flow rect {

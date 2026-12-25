@@ -1,5 +1,6 @@
 import { countByKind, kinds } from "@/data/projects";
 import { skills } from "@/data/skills";
+import { ArrowIcon } from "./ArrowIcon";
 import { SectionHeading } from "./SectionHeading";
 
 export function Skills() {
@@ -19,14 +20,9 @@ export function Skills() {
             <p className="mb-3.5 mt-2 text-sm leading-relaxed text-muted transition-colors duration-200 group-hover:text-inherit group-focus-visible:text-inherit md:mb-[18px] md:mt-3.5 md:text-[15px]">
               {tools.join(", ")}
             </p>
-            <span className="mt-auto flex justify-between text-sm font-medium text-accent transition-colors duration-200 group-hover:text-inherit group-focus-visible:text-inherit md:text-[15px]">
+            <span className="mt-auto flex items-center justify-between text-sm font-medium text-accent transition-colors duration-200 group-hover:text-inherit group-focus-visible:text-inherit md:text-[15px]">
               {countByKind(kind)} projects
-              <span
-                aria-hidden="true"
-                className="transition-transform duration-200 group-hover:translate-x-1"
-              >
-                &#8594;
-              </span>
+              <ArrowIcon className="rotate-45 transition-transform duration-200 group-hover:translate-x-1" />
             </span>
           </a>
         ))}
