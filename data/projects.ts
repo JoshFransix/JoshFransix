@@ -75,7 +75,7 @@ export const projects: Project[] = [
   {
     slug: "pharmflex",
     name: "PharmFlex",
-    role: "Frontend",
+    role: "Senior Frontend Engineer",
     kinds: ["frontend"],
     featured: true,
     summary:
