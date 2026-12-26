@@ -12,6 +12,7 @@ export function Headline() {
   const line = useRef<HTMLSpanElement>(null);
   const first = useRef<HTMLSpanElement>(null);
   const word = useRef<HTMLSpanElement>(null);
+  const shown = useRef(0);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -32,12 +33,25 @@ export function Headline() {
     const fontSize = parseFloat(getComputedStyle(line.current).fontSize);
     line.current.style.transform = `translateX(${spare / 2 / fontSize}em)`;
     announceChange();
+
+    const drawnBySwarm =
+      document.documentElement.classList.contains("swarm-live");
+    if (index !== shown.current && !drawnBySwarm) {
+      word.current.animate(
+        [
+          { opacity: 0, transform: "translateY(0.25em)" },
+          { opacity: 1, transform: "none" },
+        ],
+        { duration: 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
+      );
+    }
+    shown.current = index;
   }, [index]);
 
   return (
     <span
       ref={line}
-      className="mt-[0.12em] block whitespace-nowrap text-[0.7em] text-muted transition-transform duration-[400ms] ease-out md:text-[0.76em]"
+      className="mt-[0.12em] block whitespace-nowrap text-[0.7em] text-muted transition-transform duration-1000 ease-[cubic-bezier(0.65,0,0.35,1)] md:text-[0.76em]"
     >
       I build{" "}
       <span aria-hidden="true" className="relative inline-block text-accent">

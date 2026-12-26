@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Flow } from "@/data/projects";
 
 // Four boxes, clockwise from the top left, joined by arrows.
@@ -64,7 +65,12 @@ export function FlowDiagram({ slug, name, flow, className }: FlowDiagramProps) {
         </g>
       ))}
       {flow.steps.map(({ title, detail }, i) => (
-        <g key={title} transform={`translate(${BOXES[i].x} ${BOXES[i].y})`}>
+        <g
+          key={title}
+          transform={`translate(${BOXES[i].x} ${BOXES[i].y})`}
+          className="flow-step"
+          style={{ "--step": i } as CSSProperties}
+        >
           <rect width="180" height="70" rx="10" />
           <text x="90" y="31" textAnchor="middle" className="flow-title">
             {title}

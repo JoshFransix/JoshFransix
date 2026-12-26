@@ -28,6 +28,9 @@ const PUSH_RADIUS = 60;
 const FOLLOW_SHARE = 0.02;
 /** A still pointer lets its followers go home after this long. */
 const FOLLOW_MS = 1500;
+/** How long the swarm takes to travel to another element, and to change in place. */
+const TRAVEL_MS = 1500;
+const RESHAPE_MS = 1000;
 /** Frames to keep drawing after the last visible movement. */
 const SETTLE_FRAMES = 60;
 
@@ -54,6 +57,11 @@ const fragmentShader = `
 const isProject = (el: HTMLElement) =>
   el.dataset.swarm === "card" || el.dataset.swarm === "row";
 
+const smooth = (value: number) => {
+  const t = Math.min(1, Math.max(0, value));
+  return t * t * (3 - 2 * t);
+};
+
 const projectAt = (target: EventTarget | null) =>
   target instanceof Element
     ? target.closest<HTMLElement>('[data-swarm="card"], [data-swarm="row"]')
@@ -72,6 +80,7 @@ export function createSwarm(context: WebGL2RenderingContext) {
   const followers = finePointer ? Math.round(count * FOLLOW_SHARE) : 0;
   const cloud = createCloud(count);
   const { target, size, seed } = cloud;
+  const drawnSize = new Float32Array(count);
   const position = new Float32Array(count * 3);
   const velocity = new Float32Array(count * 2);
   for (let i = 0; i < count; i++) {
@@ -81,7 +90,7 @@ export function createSwarm(context: WebGL2RenderingContext) {
 
   const geometry = new BufferGeometry();
   const positionAttribute = new BufferAttribute(position, 3);
-  const sizeAttribute = new BufferAttribute(size, 1);
+  const sizeAttribute = new BufferAttribute(drawnSize, 1);
   positionAttribute.setUsage(DynamicDrawUsage);
   sizeAttribute.setUsage(DynamicDrawUsage);
   geometry.setAttribute("position", positionAttribute);
@@ -108,6 +117,9 @@ export function createSwarm(context: WebGL2RenderingContext) {
   let lastFrame = 0;
   let lastScroll = window.scrollY;
   let shape = "";
+  let shapeHost: HTMLElement | null = null;
+  let changedAt = 0;
+  let changeMs = TRAVEL_MS;
   let stops: HTMLElement[] = [];
   let projects: HTMLElement[] = [];
   let host: HTMLElement | null = null;
@@ -228,16 +240,24 @@ export function createSwarm(context: WebGL2RenderingContext) {
     });
   }
 
-  function takeShape(el: HTMLElement, box: DOMRect, time: number) {
+  /** Marks the start of a move, so the pull towards the new shape builds up slowly. */
+  function beginChange(el: HTMLElement, now: number) {
+    changeMs = el === shapeHost ? RESHAPE_MS : TRAVEL_MS;
+    changedAt = now;
+    shapeHost = el;
+  }
+
+  function takeShape(el: HTMLElement, box: DOMRect, now: number) {
     const kind = el.dataset.swarm;
     if (kind === "globe") {
       const formed = shape === "globe";
+      if (!formed) beginChange(el, now);
       shape = "globe";
       globeShape(
         cloud,
         box.width,
         box.height,
-        time,
+        now / 1000,
         formed ? position : undefined,
       );
       return;
@@ -245,7 +265,8 @@ export function createSwarm(context: WebGL2RenderingContext) {
 
     const text = el.dataset.text ?? "";
     const next = `${kind} ${text} ${Math.round(box.width)}x${Math.round(box.height)}`;
-    if (next === shape) return;
+    if (next === shape && el === shapeHost) return;
+    beginChange(el, now);
     shape = next;
     if (kind === "card") {
       outlineShape(cloud, box.width, box.height, CARD_RADIUS);
@@ -265,7 +286,10 @@ export function createSwarm(context: WebGL2RenderingContext) {
     const box = host.getBoundingClientRect();
     const scrolled = window.scrollY - lastScroll;
     lastScroll = window.scrollY;
-    takeShape(host, box, time);
+    takeShape(host, box, now);
+
+    const age = (now - changedAt) / changeMs;
+    const changing = age < 1;
 
     const following = pointer.active && now - pointer.movedAt < FOLLOW_MS;
     const damping = Math.pow(0.8, delta);
@@ -277,7 +301,9 @@ export function createSwarm(context: WebGL2RenderingContext) {
       // Ride along with the page, a little late.
       position[p + 1] -= scrolled * (0.75 + seed[i] * 0.25);
 
-      let pull = 0.035 + seed[i] * 0.05;
+      // Some leave early and some late, and all of them start and land gently.
+      const gathered = changing ? smooth((age - seed[i] * 0.3) / 0.7) : 1;
+      let pull = (0.035 + seed[i] * 0.05) * (0.015 + 0.985 * gathered ** 2.5);
       let toX = box.left + target[p];
       let toY = box.top + target[p + 1];
       if (following && i < followers) {
@@ -292,7 +318,7 @@ export function createSwarm(context: WebGL2RenderingContext) {
       const dy = toY - position[p + 1];
       const far = Math.abs(dx) + Math.abs(dy);
       if (far > 60) {
-        const drift = Math.min(1, far / 500) * 1.6 * delta;
+        const drift = Math.min(1, far / 400) * (2.2 - gathered) * delta;
         const phase = seed[i] * 2;
         velocity[v] +=
           Math.sin(position[p + 1] * 0.012 + time * 1.3 + phase) * drift;
@@ -318,11 +344,12 @@ export function createSwarm(context: WebGL2RenderingContext) {
       position[p] += velocity[v] * delta;
       position[p + 1] += velocity[v + 1] * delta;
       position[p + 2] += (target[p + 2] - position[p + 2]) * 0.1 * delta;
+      drawnSize[i] += (size[i] - drawnSize[i]) * Math.min(1, 0.09 * delta);
       if (Math.abs(velocity[v]) + Math.abs(velocity[v + 1]) > 0.06) moving++;
     }
 
     const onScreen = box.bottom > -60 && box.top < height + 60;
-    return onScreen && (shape === "globe" || moving > count * 0.01);
+    return onScreen && (shape === "globe" || changing || moving > count * 0.01);
   }
 
   function draw() {
