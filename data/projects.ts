@@ -73,6 +73,28 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "pharmflex",
+    name: "PharmFlex",
+    role: "Frontend",
+    kinds: ["frontend"],
+    featured: true,
+    summary:
+      "Software that runs a pharmacy: sales at the counter, stock and prescriptions. A product by MobDoc'r, Nigeria.",
+    built:
+      "The frontend across the company: the pharmacy app, the ambassador portal, the website and an internal admin console.",
+    stack: ["Next.js", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS"],
+    links: [
+      { label: "Live", url: "https://pharmflex.mobdocr.com" },
+      { label: "Ambassadors", url: "https://ambassador.mobdocr.com" },
+      { label: "MobDoc'r", url: "https://mobdocr.com" },
+    ],
+    note: "Private code",
+    shot: {
+      src: "/projects/pharmflex.webp",
+      alt: "PharmFlex point of sale with two medicines in the cart and the payment options",
+    },
+  },
+  {
     slug: "letspin",
     name: "Let'spin",
     role: "Full-stack and Solidity",
@@ -142,10 +164,14 @@ export const projects: Project[] = [
       "Both sides. Multi-tenant API, automatic balance calculation, JWT login with refresh token rotation.",
     stack: ["Next.js", "TanStack Query", "NestJS", "Prisma", "PostgreSQL"],
     links: [
-      { label: "Live", url: "https://bluledger.vercel.app" },
+      { label: "Live", url: "https://bluledger.joshfransix.work" },
       { label: "Frontend", url: repo("bluledger") },
       { label: "Backend", url: repo("bluledger-backend") },
     ],
+    shot: {
+      src: "/projects/bluledger.webp",
+      alt: "BluLedger dashboard with revenue, expenses and profit above two charts",
+    },
     flow: {
       steps: [
         { title: "Next.js app", detail: "TanStack Query" },

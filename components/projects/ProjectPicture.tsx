@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Project } from "@/data/projects";
 import { FlowDiagram } from "./FlowDiagram";
 
@@ -20,10 +20,9 @@ export function ProjectPicture({ project, view }: ProjectPictureProps) {
   const { slug, name, shot, flow } = project;
   const bubble = useRef<HTMLDivElement>(null);
   const shown = useRef(view);
-  const opened = useRef(false);
-
   const diagram = !shot || view === "Diagram";
-  if (diagram) opened.current = true;
+  const [opened, setOpened] = useState(diagram);
+  if (diagram && !opened) setOpened(true);
 
   useEffect(() => {
     if (shown.current === view) return;
@@ -73,7 +72,7 @@ export function ProjectPicture({ project, view }: ProjectPictureProps) {
           className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
         />
       )}
-      {flow && opened.current && (
+      {flow && opened && (
         <div
           ref={bubble}
           data-open={diagram}
