@@ -29,8 +29,10 @@ const FOLLOW_SHARE = 0.02;
 /** A still pointer lets its followers go home after this long. */
 const FOLLOW_MS = 1500;
 /** How long the swarm takes to travel to another element, and to change in place. */
-const TRAVEL_MS = 1500;
+const TRAVEL_MS = 1250;
 const RESHAPE_MS = 1000;
+/** Quicker when the visitor points at something, so it feels like an answer. */
+const ANSWER_MS = 750;
 /** Frames to keep drawing after the last visible movement. */
 const SETTLE_FRAMES = 60;
 
@@ -138,7 +140,9 @@ export function createSwarm(context: WebGL2RenderingContext) {
   const collect = () => {
     const all = [...document.querySelectorAll<HTMLElement>("[data-swarm]")];
     stops = all.filter((el) => !isProject(el));
-    projects = all.filter(isProject);
+    projects = all.filter(
+      (el) => isProject(el) && !el.closest("details:not([open])"),
+    );
     if (hovered && !hovered.isConnected) hovered = null;
     if (focused && !focused.isConnected) focused = null;
     if (host && !host.isConnected) host = null;
@@ -242,7 +246,8 @@ export function createSwarm(context: WebGL2RenderingContext) {
 
   /** Marks the start of a move, so the pull towards the new shape builds up slowly. */
   function beginChange(el: HTMLElement, now: number) {
-    changeMs = el === shapeHost ? RESHAPE_MS : TRAVEL_MS;
+    if (el === shapeHost) changeMs = RESHAPE_MS;
+    else changeMs = el === (hovered ?? focused) ? ANSWER_MS : TRAVEL_MS;
     changedAt = now;
     shapeHost = el;
   }
@@ -266,7 +271,8 @@ export function createSwarm(context: WebGL2RenderingContext) {
     const text = el.dataset.text ?? "";
     const next = `${kind} ${text} ${Math.round(box.width)}x${Math.round(box.height)}`;
     if (next === shape && el === shapeHost) return;
-    beginChange(el, now);
+    // A project that only grows or shrinks takes its outline along.
+    if (el !== shapeHost || !isProject(el)) beginChange(el, now);
     shape = next;
     if (kind === "card") {
       outlineShape(cloud, box.width, box.height, CARD_RADIUS);
