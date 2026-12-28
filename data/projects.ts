@@ -27,7 +27,7 @@ export interface Flow {
 export interface Project {
   slug: string;
   name: string;
-  role: string;
+  role?: string;
   kinds: Kind[];
   /** Featured projects get a card, the rest a row. */
   featured?: boolean;
@@ -61,7 +61,7 @@ export const projects: Project[] = [
   {
     slug: "corniehealth",
     name: "CornieHealth",
-    role: "Senior Frontend Developer",
+    role: "Frontend Engineer",
     kinds: ["frontend"],
     featured: true,
     summary:
@@ -93,6 +93,36 @@ export const projects: Project[] = [
     shot: {
       src: "/projects/pharmflex.webp",
       alt: "PharmFlex point of sale with two medicines in the cart and the payment options",
+    },
+  },
+  {
+    slug: "startdotcom",
+    name: "StartDotCom",
+    role: "Full-stack Engineer",
+    kinds: ["frontend", "backend"],
+    featured: true,
+    summary:
+      "Describe a business and AI sets it up: website, sales, marketing, CRM, finance and automation in one place.",
+    built: "Frontend and backend features across the platform, as part of a team.",
+    stack: ["Next.js"],
+    links: [{ label: "Live", url: "https://startdotcom.ai" }],
+    shot: {
+      src: "/projects/startdotcom.webp",
+      alt: "StartDotCom home page with the headline Start, run, grow your business in minutes",
+    },
+  },
+  {
+    slug: "msc-store",
+    name: "MSC Store",
+    kinds: ["frontend"],
+    featured: true,
+    summary:
+      "Online marketplace where pharmacies in Nigeria buy medicines and medical supplies.",
+    stack: ["Nuxt"],
+    links: [{ label: "Live", url: "https://msc.store/pc/" }],
+    shot: {
+      src: "/projects/msc-store.webp",
+      alt: "MSC Store with a row of top selling medicines, their prices and sellers",
     },
   },
   {
