@@ -81,9 +81,9 @@ export const projects: Project[] = [
     kinds: ["frontend"],
     featured: true,
     summary:
-      "Software that runs a pharmacy: sales at the counter, stock and prescriptions. A product by MobDoc'r, Nigeria.",
+      "Software that runs a pharmacy: sales at the counter, stock and prescriptions. A product by MobDoc'r.",
     built:
-      "The frontend across the company: the pharmacy app, the ambassador portal, the website and an internal admin console.",
+      "The frontend of every MobDoc'r product: the pharmacy app, the internal admin, the ambassador portal, an offline stock counting app and the website.",
     stack: ["Next.js", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS"],
     links: [
       { label: "Live", url: "https://pharmflex.mobdocr.com" },
@@ -114,10 +114,12 @@ export const projects: Project[] = [
   {
     slug: "msc-store",
     name: "MSC Store",
+    role: "Frontend Engineer",
     kinds: ["frontend"],
     featured: true,
     summary:
       "Online marketplace where pharmacies in Nigeria buy medicines and medical supplies.",
+    built: "Frontend features for the marketplace.",
     stack: ["Nuxt"],
     links: [{ label: "Live", url: "https://msc.store/pc/" }],
     shot: {
