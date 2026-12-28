@@ -10,15 +10,20 @@ export function About() {
         <SectionHeading number="01." title="About" />
         <div className="mt-5 max-w-[36em] space-y-4 text-[17px] leading-relaxed">
           <p>
-            I&apos;m a full-stack engineer who started on the frontend and kept
-            going. I&apos;ve been the senior frontend engineer on iBloov and
-            CornieHealth, and built BluLedger and JotLoom from database to
-            screen.
+            I&apos;m a senior full-stack engineer with more than six years of
+            building web products for healthcare, events, payroll, finance and
+            Web3.
           </p>
           <p>
-            Lately I also write Solidity and build 3D for the browser. I care
-            about code the next person can read, and pages that stay quick on an
-            ordinary phone.
+            For companies, I&apos;ve worked on frontends people use to see a
+            doctor, buy a ticket and run a pharmacy: CornieHealth, iBloov and
+            PharmFlex. BluLedger, JotLoom and Let&apos;spin are mine from end to
+            end, which means the interface, the API, the database, the contracts
+            and the servers they run on.
+          </p>
+          <p>
+            I care about code the next person can read, systems that hold up when
+            something fails, and pages that stay quick on an ordinary phone.
           </p>
         </div>
       </div>

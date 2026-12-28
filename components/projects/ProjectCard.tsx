@@ -7,7 +7,7 @@ import { ProjectPicture, type View } from "./ProjectPicture";
 
 export function ProjectCard({ project }: { project: Project }) {
   const [view, setView] = useState<View>("Screen");
-  const { name, role, summary, built, stack, links, note, shot, flow } =
+  const { name, role, summary, built, stack, links, shot, flow } =
     project;
 
   return (
@@ -57,7 +57,7 @@ export function ProjectCard({ project }: { project: Project }) {
         <dt>Stack</dt>
         <dd>{stack.join(", ")}</dd>
       </dl>
-      <ProjectLinks name={name} links={links} note={note} className="mt-auto" />
+      <ProjectLinks name={name} links={links} className="mt-auto" />
     </article>
   );
 }

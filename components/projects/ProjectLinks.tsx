@@ -4,16 +4,16 @@ import { ArrowIcon } from "../ArrowIcon";
 interface ProjectLinksProps {
   name: string;
   links: ProjectLink[];
-  note?: string;
   className?: string;
 }
 
 export function ProjectLinks({
   name,
   links,
-  note,
   className = "",
 }: ProjectLinksProps) {
+  const hasCode = links.some(({ url }) => url.startsWith("https://github.com/"));
+
   return (
     <div
       className={`flex flex-wrap gap-x-[18px] text-[15px] font-medium ${className}`}
@@ -34,9 +34,9 @@ export function ProjectLinks({
           <ArrowIcon className="text-accent transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5" />
         </a>
       ))}
-      {note && (
+      {!hasCode && (
         <span className="flex min-h-[44px] items-center font-normal text-muted">
-          {note}
+          Private code
         </span>
       )}
     </div>
