@@ -1,103 +1,25 @@
-# Hi there, I'm Joshua Fransix 👋
+# Joshua Fransix
 
-[![Twitter Follow](https://img.shields.io/twitter/follow/joshfransix?color=1DA1F2&logo=twitter&style=for-the-badge)](https://twitter.com/intent/follow?original_referer=https%3A%2F%2Fgithub.com%2Fjoshfransix&screen_name=joshfransix)
+**Senior full-stack engineer.** I take products from the first screen to the database, and on chain when they need it.
 
-## I'm a Web Engineer
+More than six years of building web products for healthcare, events, payroll, finance and Web3.
 
-Building scalable, interactive products across frontend and backend. Passionate about clean architecture, performance optimization, and delivering exceptional user experiences.
+[Portfolio](https://joshfransix.work) · [LinkedIn](https://linkedin.com/in/joshfransix) · [Twitter](https://twitter.com/joshfransix) · [YouTube](https://youtube.com/c/FransixWeb) · [joshfransix@gmail.com](mailto:joshfransix@gmail.com)
 
-- 🔭 I'm currently working on modern web applications
-- 🌱 I'm always learning new technologies and best practices
-- 👯 I'm looking to collaborate with other developers on interesting projects
-- 💬 Ask me about React, Next.js, Vue/Nuxt, Node.js, or web development in general
-- 📫 How to reach me: [joshfransix@gmail.com](mailto:joshfransix@gmail.com)
-- ⚡ Fun fact: I love gaming and building interactive experiences
+## Selected work
 
-### Connect with me:
+| Project | What it is | Built with |
+| --- | --- | --- |
+| [JotLoom](https://jotloom.joshfransix.work) ([app](https://github.com/JoshFransix/Jotloom), [API](https://github.com/JoshFransix/Jotloom-backend)) | Notes that work offline, sync between devices and let several people write together | Nuxt, Yjs, NestJS, PostgreSQL, Redis |
+| [Let'spin](https://letspin.joshfransix.work) ([app](https://github.com/JoshFransix/letspin-web), [API](https://github.com/JoshFransix/letspin-api), [contracts](https://github.com/JoshFransix/letspin-contracts)) | Multiplayer wheel game where Chainlink picks the winner on chain | Solidity, NestJS, React, wagmi |
+| [BluLedger](https://bluledger.joshfransix.work) ([app](https://github.com/JoshFransix/bluledger), [API](https://github.com/JoshFransix/bluledger-backend)) | Bookkeeping for organisations, with running balances | Next.js, NestJS, Prisma, PostgreSQL |
+| [VeriChain Nexus](https://verichain.joshfransix.work) ([code](https://github.com/JoshFransix/verichain_nexus)) | On-chain registry of agents with signed answers | Solidity, Next.js, viem, NestJS |
+| [Foundry](https://foundry.joshfransix.work) ([code](https://github.com/JoshFransix/foundry)) | Mint an NFT by casting it in bronze, in 3D | Solidity, React Three Fiber, NestJS |
+| [Cone Ten](https://coneten.joshfransix.work) ([code](https://github.com/JoshFransix/cone-ten)) | A pottery studio in the browser | React Three Fiber, GLSL, Next.js |
 
-[<img align="left" alt="joshfransix.netlify.app" width="22px" style="margin-right:10px" src="https://raw.githubusercontent.com/iconic/open-iconic/master/svg/globe.svg" />][website]
-[<img align="left" alt="FransixWeb | YouTube" width="22px" style="margin-right:10px" src="https://cdn2.iconfinder.com/data/icons/social-media-2285/512/1_Youtube_colored_svg-512.png" />][youtube]
-[<img align="left" alt="joshfransix | Twitter" width="22px" style="margin-right:10px" src="https://cdn2.iconfinder.com/data/icons/social-media-2285/512/1_Twitter_colored_svg-512.png" />][twitter]
-[<img align="left" alt="joshfransix | LinkedIn" width="22px" style="margin-right:10px" src="https://cdn2.iconfinder.com/data/icons/social-media-2285/512/1_Linkedin_unofficial_colored_svg-512.png" />][linkedin]
-[<img align="left" alt="joshfransix | Instagram" width="22px" style="margin-right:10px" src="https://cdn2.iconfinder.com/data/icons/social-media-2285/512/1_Instagram_colored_svg_1-512.png" />][instagram]
+## What I work with
 
-<br />
-<br />
-
-### Languages and Tools:
-
-<div style="display: flex; flex-direction: row; flex-wrap: wrap; gap: 10px;">
-
-<img align="left" alt="Visual Studio Code" width="26px" style="margin-right:6px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/visual-studio-code/visual-studio-code.png" />
-
-<img align="left" alt="HTML5" width="26px" style="margin-right:6px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/html/html.png" />
-
-<img align="left" alt="CSS3" width="26px" style="margin-right:6px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/css/css.png" />
-
-<img align="left" alt="Sass" width="26px" style="margin-right:6px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/sass/sass.png" />
-
-<img align="left" alt="JavaScript" width="26px" style="margin-right:6px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/javascript/javascript.png" />
-
-<img align="left" alt="TypeScript" width="26px" style="margin-right:6px" src="https://www.vectorlogo.zone/logos/typescriptlang/typescriptlang-icon.svg" />
-
-<img align="left" alt="Node.js" width="26px" style="margin-right:6px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/nodejs/nodejs.png" />
-
-<img align="left" alt="React" width="26px" style="margin-right:6px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/react/react.png" />
-
-<img align="left" alt="Vue" width="26px" style="margin-right:6px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/vue/vue.png" />
-
-<img align="left" alt="Nuxt" width="26px" style="margin-right:6px" src="https://www.vectorlogo.zone/logos/nuxtjs/nuxtjs-icon.svg" />
-
-<img align="left" alt="Next.js" width="26px" style="margin-right:6px" src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" />
-
-<img align="left" alt="Tailwind CSS" width="26px" style="margin-right:6px" src="https://www.vectorlogo.zone/logos/tailwindcss/tailwindcss-icon.svg" />
-
-<img align="left" alt="WordPress" width="26px" style="margin-right:6px" src="https://www.vectorlogo.zone/logos/wordpress/wordpress-icon.svg" />
-
-<img align="left" alt="Git" width="26px" style="margin-right:6px" src="https://raw.githubusercontent.com/github/explore/80688e429a7d4ef2fca1e82350fe8e3517d3494d/topics/git/git.png" />
-
-</div>
-
-<br />
-<br />
-
-### About Me
-
-```javascript
-const joshFransix = {
-  pronouns: "he" | "him",
-  role: "Web Engineer",
-  code: ["JavaScript", "TypeScript", "HTML", "CSS", "Sass"],
-  frameworks: ["React", "Next.js", "Vue.js", "Nuxt.js"],
-  backend: ["Node.js", "Express", "NestJS"],
-  tools: ["Git", "Webpack", "Vite", "Tailwind CSS", "WordPress"],
-  architecture: ["event-driven", "component-based", "full-stack"],
-  interests: ["Performance Optimization", "UI/UX", "Web Architecture"],
-  challenge: "Always up for one",
-  funFact: "I love gaming and building interactive experiences",
-};
-```
-
-### GitHub Stats
-
-[![GitHub Streak](https://streak-stats.demolab.com/?user=joshfransix&theme=prussian)](https://git.io/streak-stats)
-
-![GitHub Stats](https://github-readme-stats-fast.vercel.app/api?username=joshfransix&show_icons=true&theme=tokyonight&hide_border=true&include_all_commits=true&count_private=true)
-
-![Top Languages](https://github-readme-stats-fast.vercel.app/api/top-langs/?username=joshfransix&layout=compact&theme=tokyonight&hide_border=true)
-
-Visit my [portfolio website](https://joshfransix.netlify.app) to see my projects!
-
----
-
-<div align="center">
-
-**Always learning, always building** 🚀
-
-[website]: https://joshfransix.netlify.app
-[twitter]: https://twitter.com/joshfransix
-[youtube]: https://youtube.com/c/FransixWeb
-[instagram]: https://instagram.com/josh.fransixx
-[linkedin]: https://linkedin.com/in/joshfransix
-
-</div>
+- **Frontend:** React, Next.js, Vue, Nuxt, TypeScript, Tailwind CSS
+- **Backend:** Node.js, NestJS, PostgreSQL, Prisma, TypeORM, Redis, WebSockets, Docker
+- **Web3:** Solidity, Hardhat, Foundry, viem, wagmi, Chainlink VRF
+- **3D:** three.js, React Three Fiber, GLSL shaders, Theatre.js

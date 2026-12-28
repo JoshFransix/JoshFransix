@@ -1,20 +1,17 @@
 import type { Config } from "tailwindcss";
-import { heroui } from "@heroui/theme";
 
 const config: Config = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}",
-  ],
-  darkMode: "class",
+  content: ["./components/**/*.{ts,tsx}", "./app/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        card: "var(--card)",
         accent: "var(--accent)",
+        "accent-hover": "var(--accent-hover)",
+        "on-accent": "var(--on-accent)",
+        tint: "var(--tint)",
         muted: "var(--muted)",
         border: "var(--border)",
       },
@@ -22,8 +19,12 @@ const config: Config = {
         sans: ["var(--font-sans)", "system-ui", "sans-serif"],
         mono: ["var(--font-mono)", "monospace"],
       },
+      maxWidth: {
+        page: "1120px",
+      },
     },
   },
-  plugins: [heroui()],
+  plugins: [],
 };
+
 export default config;
