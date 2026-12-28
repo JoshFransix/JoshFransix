@@ -15,11 +15,11 @@ export function About() {
             Web3.
           </p>
           <p>
-            For companies, I&apos;ve worked on frontends people use to see a
-            doctor, buy a ticket and run a pharmacy: CornieHealth, iBloov and
-            PharmFlex. BluLedger, JotLoom and Let&apos;spin are mine from end to
-            end, which means the interface, the API, the database, the contracts
-            and the servers they run on.
+            I design and build the whole product: fast, accessible interfaces in
+            React, Next.js, Vue and Nuxt, the APIs and databases behind them, and
+            smart contracts when there is a chain involved. That has covered
+            bookings and payments, live dashboards, real-time collaboration,
+            offline apps and 3D for the browser.
           </p>
           <p>
             I care about code the next person can read, systems that hold up when
