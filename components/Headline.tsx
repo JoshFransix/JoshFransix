@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { headlineWords } from "@/data/site";
-import { announceChange } from "./swarm/change";
+import { announceChange, onLive } from "./swarm/change";
 
 const CHANGE_MS = 4200;
 const spoken = `${headlineWords.slice(0, -1).join(", ")} and ${headlineWords.at(-1)}.`;
@@ -16,13 +16,23 @@ export function Headline() {
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(() => {
+    const next = () => {
       const reading = window.scrollY < window.innerHeight * 0.7;
       if (!document.hidden && reading) {
         setIndex((current) => (current + 1) % headlineWords.length);
       }
-    }, CHANGE_MS);
-    return () => clearInterval(timer);
+    };
+    let timer = setInterval(next, CHANGE_MS);
+    const listeners = new AbortController();
+    // The word on screen gets its full time once the dots have taken it over.
+    onLive(() => {
+      clearInterval(timer);
+      timer = setInterval(next, CHANGE_MS);
+    }, listeners.signal);
+    return () => {
+      clearInterval(timer);
+      listeners.abort();
+    };
   }, []);
 
   // The first word holds the space for good and later words are centred with a
