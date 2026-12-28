@@ -183,6 +183,40 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "jotloom",
+    name: "JotLoom",
+    role: "Full-stack Engineer",
+    kinds: ["frontend", "backend"],
+    featured: true,
+    summary:
+      "Notes that work offline, sync between devices and let several people write together.",
+    built:
+      "Both sides. Offline storage, conflict-free merging, live cursors, share links and version history.",
+    stack: ["Nuxt", "Yjs", "NestJS", "PostgreSQL", "Redis", "WebSocket"],
+    links: [
+      { label: "Live", url: "https://jotloom.joshfransix.work" },
+      { label: "Frontend", url: repo("Jotloom") },
+      { label: "Backend", url: repo("Jotloom-backend") },
+      {
+        label: "How it works",
+        url: `${repo("Jotloom")}/blob/main/docs/architecture.md`,
+      },
+    ],
+    shot: {
+      src: "/projects/jotloom.webp",
+      alt: "JotLoom with a shared note open and another person's cursor in the text",
+    },
+    flow: {
+      steps: [
+        { title: "Nuxt app", detail: "saves on the device" },
+        { title: "NestJS API", detail: "checks access" },
+        { title: "PostgreSQL", detail: "every edit, in order" },
+        { title: "Live updates", detail: "Redis, WebSocket" },
+      ],
+      arrows: ["sync", "store", "publish", "merge"],
+    },
+  },
+  {
     slug: "verichain-nexus",
     name: "VeriChain Nexus",
     role: "Full-stack and Solidity",
@@ -324,20 +358,6 @@ export const projects: Project[] = [
     stack: ["Nuxt", "Vuetify", "AWS", "GA4"],
     links: [{ label: "Live", url: "https://cloudenly.com" }],
     shot: { src: "/projects/cloudenly.webp", alt: "Cloudenly home page" },
-  },
-  {
-    slug: "jotloom",
-    name: "JotLoom",
-    role: "Full-stack Developer",
-    kinds: ["frontend", "backend"],
-    summary: "Notes, tasks and ideas in one place.",
-    stack: ["Nuxt", "Vuetify", "NestJS", "PostgreSQL"],
-    links: [
-      { label: "Live", url: "https://jotloom.netlify.app" },
-      { label: "Frontend", url: repo("Jotloom") },
-      { label: "Backend", url: repo("Jotloom-backend") },
-    ],
-    shot: { src: "/projects/jotloom.webp", alt: "JotLoom home page" },
   },
   {
     slug: "arb-bot",
