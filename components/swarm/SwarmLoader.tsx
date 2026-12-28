@@ -3,9 +3,10 @@
 import dynamic from "next/dynamic";
 import { useEffect, useState } from "react";
 
-const Swarm = dynamic(() => import("./Swarm"), { ssr: false });
+const loadSwarm = () => import("./Swarm");
+const Swarm = dynamic(loadSwarm, { ssr: false });
 
-/** Brings the particles in once the page has loaded and gone quiet. */
+/** Brings the particles in as early as it can, because they write the headline. */
 export function SwarmLoader() {
   const [ready, setReady] = useState(false);
   const [reduced, setReduced] = useState(true);
@@ -21,23 +22,15 @@ export function SwarmLoader() {
   useEffect(() => {
     if (reduced || !("WebGL2RenderingContext" in window)) return;
     let cancelled = false;
-    const start = async () => {
-      await document.fonts.ready;
-      if (!cancelled) setReady(true);
-    };
-    const whenQuiet = () => {
-      if ("requestIdleCallback" in window) {
-        requestIdleCallback(start, { timeout: 2000 });
-      } else {
-        setTimeout(start, 200);
-      }
-    };
-
-    if (document.readyState === "complete") whenQuiet();
-    else window.addEventListener("load", whenQuiet, { once: true });
+    // The word is drawn from its font, so both have to be here.
+    Promise.all([loadSwarm(), document.fonts.ready]).then(
+      () => {
+        if (!cancelled) setReady(true);
+      },
+      () => {},
+    );
     return () => {
       cancelled = true;
-      window.removeEventListener("load", whenQuiet);
     };
   }, [reduced]);
 

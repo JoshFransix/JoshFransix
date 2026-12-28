@@ -95,8 +95,16 @@
     @apply mb-2.5 w-full rounded-lg border border-[color:var(--field-border)] bg-background px-3 py-[11px] transition-colors hover:border-muted focus:border-accent;
   }
 
+  /* Text only shows if the particles have not written the word by then. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-swarm="word"] {
+      animation: word-fallback 400ms ease-out 2s both;
+    }
+  }
+
   /* The particles draw the word, so the real one steps back. */
   .swarm-live [data-swarm="word"] {
+    animation: none;
     opacity: 0;
   }
 
@@ -237,5 +245,11 @@
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@keyframes word-fallback {
+  from {
+    opacity: 0;
   }
 }

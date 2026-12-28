@@ -11,7 +11,7 @@ import {
   ShaderMaterial,
   WebGLRenderer,
 } from "three/src/Three.js";
-import { onChange } from "./change";
+import { announceLive, onChange } from "./change";
 import {
   createCloud,
   globeShape,
@@ -122,6 +122,9 @@ export function createSwarm(context: WebGL2RenderingContext) {
   let shapeHost: HTMLElement | null = null;
   let changedAt = 0;
   let changeMs = TRAVEL_MS;
+  let started = false;
+  const word = document.querySelector('[data-swarm="word"]');
+  const wordShown = !!word && getComputedStyle(word).opacity !== "0";
   let stops: HTMLElement[] = [];
   let projects: HTMLElement[] = [];
   let host: HTMLElement | null = null;
@@ -283,6 +286,16 @@ export function createSwarm(context: WebGL2RenderingContext) {
     }
   }
 
+  /** When the word is already on screen as text, its dots begin on the letters. */
+  function startOnWord(box: DOMRect) {
+    for (let p = 0; p < position.length; p += 3) {
+      position[p] = box.left + target[p];
+      position[p + 1] = box.top + target[p + 1];
+      position[p + 2] = target[p + 2];
+    }
+    drawnSize.set(size);
+  }
+
   /** Moves everything one step and says whether it is still worth drawing. */
   function step(delta: number, now: number) {
     host = chooseHost();
@@ -293,6 +306,11 @@ export function createSwarm(context: WebGL2RenderingContext) {
     const scrolled = window.scrollY - lastScroll;
     lastScroll = window.scrollY;
     takeShape(host, box, now);
+    if (!started) {
+      if (wordShown && host === word) startOnWord(box);
+      changeMs = ANSWER_MS;
+      started = true;
+    }
 
     const age = (now - changedAt) / changeMs;
     const changing = age < 1;
@@ -463,5 +481,6 @@ export function createSwarm(context: WebGL2RenderingContext) {
   paint();
   collect();
   root.classList.add("swarm-live");
+  announceLive();
   return destroy;
 }
