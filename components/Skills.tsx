@@ -1,5 +1,5 @@
 import { countByKind, kinds } from "@/data/projects";
-import { skills } from "@/data/skills";
+import { alsoUsed, skills } from "@/data/skills";
 import { ArrowIcon } from "./ArrowIcon";
 import { SectionHeading } from "./SectionHeading";
 
@@ -7,6 +7,9 @@ export function Skills() {
   return (
     <section id="skills" className="page-section">
       <SectionHeading number="02." title="Skills" />
+      <p className="mt-5 max-w-[36em] text-[17px] leading-relaxed">
+        The tools change with the product. These are the ones I reach for most.
+      </p>
       <div className="mt-7 grid grid-cols-2 gap-2.5 md:gap-4 lg:grid-cols-4">
         {skills.map(({ kind, tools }) => (
           <a
@@ -26,6 +29,19 @@ export function Skills() {
             </span>
           </a>
         ))}
+      </div>
+      <div className="mt-6 flex flex-col gap-x-6 gap-y-3 md:flex-row md:items-baseline">
+        <h3 className="flex-none font-medium">Also at home with</h3>
+        <ul className="flex flex-wrap gap-2">
+          {alsoUsed.map((tool) => (
+            <li
+              key={tool}
+              className="rounded-full border border-border bg-card px-3 py-1 text-sm text-muted"
+            >
+              {tool}
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

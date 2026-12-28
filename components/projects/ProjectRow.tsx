@@ -5,7 +5,7 @@ import { FlowDiagram } from "./FlowDiagram";
 import { ProjectLinks } from "./ProjectLinks";
 
 export function ProjectRow({ project }: { project: Project }) {
-  const { slug, name, role, summary, stack, links, note, shot, flow } = project;
+  const { slug, name, role, summary, stack, links, shot, flow } = project;
 
   return (
     <li
@@ -36,7 +36,6 @@ export function ProjectRow({ project }: { project: Project }) {
       <ProjectLinks
         name={name}
         links={links}
-        note={note}
         className="md:justify-end"
       />
       {flow && (

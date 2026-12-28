@@ -14,6 +14,9 @@ export const skills: { kind: Kind; tools: string[] }[] = [
       "Vuetify",
       "GSAP",
       "Framer Motion",
+      "TanStack Query",
+      "Zustand",
+      "Pinia",
     ],
   },
   {
@@ -27,6 +30,8 @@ export const skills: { kind: Kind; tools: string[] }[] = [
       "PostgreSQL",
       "MongoDB",
       "Prisma",
+      "TypeORM",
+      "WebSockets",
       "Redis",
       "Docker",
       "AWS",
@@ -40,6 +45,7 @@ export const skills: { kind: Kind; tools: string[] }[] = [
       "Foundry",
       "wagmi",
       "viem",
+      "Solana web3.js",
       "OpenZeppelin",
       "Chainlink VRF",
       "Sign-In with Ethereum",
@@ -50,4 +56,22 @@ export const skills: { kind: Kind; tools: string[] }[] = [
     kind: "3d",
     tools: ["three.js", "React Three Fiber", "GLSL shaders", "Theatre.js"],
   },
+];
+
+/** Used across all four kinds, so they have no projects of their own to link to. */
+export const alsoUsed = [
+  "JavaScript",
+  "C# and .NET",
+  "Yjs",
+  "WordPress",
+  "Radix UI",
+  "Vite",
+  "Webpack",
+  "Git",
+  "CI/CD",
+  "Linux servers",
+  "Vercel",
+  "Netlify",
+  "Google Analytics",
+  "Figma",
 ];

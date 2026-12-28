@@ -35,7 +35,6 @@ export interface Project {
   built?: string;
   stack: string[];
   links: ProjectLink[];
-  note?: string;
   shot?: Shot;
   flow?: Flow;
 }
@@ -91,7 +90,6 @@ export const projects: Project[] = [
       { label: "Ambassadors", url: "https://ambassador.mobdocr.com" },
       { label: "MobDoc'r", url: "https://mobdocr.com" },
     ],
-    note: "Private code",
     shot: {
       src: "/projects/pharmflex.webp",
       alt: "PharmFlex point of sale with two medicines in the cart and the payment options",
@@ -143,7 +141,6 @@ export const projects: Project[] = [
       { label: "Live", url: "https://hoodcabals.art" },
       { label: "Telegram bot", url: "https://t.me/HoodCabalsBot" },
     ],
-    note: "Private code",
     shot: {
       src: "/projects/hood-cabals.webp",
       alt: "Hood Cabals landing page with a hooded figure in neon green",
