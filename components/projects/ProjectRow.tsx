@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Project } from "@/data/projects";
+import { Disclosure } from "./Disclosure";
 import { FlowDiagram } from "./FlowDiagram";
 import { ProjectLinks } from "./ProjectLinks";
 
@@ -39,24 +40,22 @@ export function ProjectRow({ project }: { project: Project }) {
         className="md:justify-end"
       />
       {flow && (
-        <details className="group/how md:col-span-full">
-          <summary className="flex min-h-[44px] w-fit cursor-pointer list-none items-center gap-2 text-[15px] font-medium text-accent [&::-webkit-details-marker]:hidden">
-            How it works
-            <span className="sr-only"> {name}</span>
-            <span aria-hidden="true" className="group-open/how:hidden">
-              +
-            </span>
-            <span aria-hidden="true" className="hidden group-open/how:inline">
-              &minus;
-            </span>
-          </summary>
+        <Disclosure
+          label={
+            <>
+              How it works
+              <span className="sr-only"> {name}</span>
+            </>
+          }
+          className="text-[15px] md:col-span-full"
+        >
           <FlowDiagram
             slug={slug}
             name={name}
             flow={flow}
-            className="mb-3.5 mt-1 w-full max-w-[520px] rounded-[10px] border border-border bg-background"
+            className="w-full max-w-[520px] rounded-[10px] border border-border bg-background"
           />
-        </details>
+        </Disclosure>
       )}
     </li>
   );

@@ -42,7 +42,10 @@ export interface Project {
 
 export interface OtherProject {
   name: string;
+  summary: string;
+  stack: string[];
   links: ProjectLink[];
+  shot: Shot;
 }
 
 export const kinds: { id: Kind; label: string }[] = [
@@ -136,7 +139,10 @@ export const projects: Project[] = [
     built:
       "The Telegram bot, token risk scans, trading on Solana, EVM, TON, Sui and Tron, and the landing site.",
     stack: ["TypeScript", "grammY", "viem", "Solana web3.js", "Nuxt"],
-    links: [{ label: "Live", url: "https://hoodcabals.art" }],
+    links: [
+      { label: "Live", url: "https://hoodcabals.art" },
+      { label: "Telegram bot", url: "https://t.me/HoodCabalsBot" },
+    ],
     note: "Private code",
     shot: {
       src: "/projects/hood-cabals.webp",
@@ -383,38 +389,42 @@ export const projects: Project[] = [
 export const otherProjects: OtherProject[] = [
   {
     name: "Stake Smart",
+    summary:
+      "Shows the real chance of winning a combined bet, not just the payout, with live odds.",
+    stack: ["React", "TypeScript", "Zustand", "Chart.js"],
     links: [
       { label: "Live", url: "https://stake-smart.vercel.app" },
       { label: "Code", url: repo("stake-smart") },
     ],
+    shot: {
+      src: "/projects/stake-smart.webp",
+      alt: "Stake Smart with live football odds beside the stake and payout",
+    },
   },
   {
     name: "Linar Academy",
+    summary:
+      "Website of a school in Lagos for tech, film and animation, with its courses and blog.",
+    stack: ["React", "NestJS", "PostgreSQL"],
     links: [
       { label: "Live", url: "https://linar.ng" },
       { label: "Backend", url: repo("linar-studios-backend") },
     ],
-  },
-  {
-    name: "Webonix",
-    links: [
-      { label: "Live", url: "https://webonix-frontend.vercel.app" },
-      { label: "Frontend", url: repo("webonix-frontend") },
-      { label: "Backend", url: repo("webonix-backend") },
-    ],
+    shot: {
+      src: "/projects/linar-academy.webp",
+      alt: "Linar Academy home page introducing its School of Media and ICT",
+    },
   },
   {
     name: "iBloov flex-it",
+    summary:
+      "Cash gifts at events by scanning a QR code, with a live leaderboard of who gave.",
+    stack: ["Next.js"],
     links: [{ label: "Live", url: "https://flex.ibloov.com" }],
-  },
-  // TODO: put the ydev.academy link back once its certificate is fixed.
-  { name: "Ydev Academy", links: [] },
-  {
-    name: "GitHub Finder",
-    links: [
-      { label: "Live", url: "https://findgit-user.netlify.app" },
-      { label: "Code", url: repo("githubFinder") },
-    ],
+    shot: {
+      src: "/projects/ibloov-flex-it.webp",
+      alt: "Flex-it home page with a sample leaderboard of event gifts",
+    },
   },
 ];
 
