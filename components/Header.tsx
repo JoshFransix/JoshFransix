@@ -64,6 +64,7 @@ export function Header() {
           target="_blank"
           rel="noopener noreferrer"
           className="button-outline"
+          data-umami-event="resume-click"
         >
           Resume
         </a>

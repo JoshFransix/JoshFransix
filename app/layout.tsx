@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -63,7 +64,14 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <Script
+          src="https://cloud.umami.is/script.js"
+          data-website-id="22ff7519-4817-438d-adb5-ff6e606effd6"
+          strategy="afterInteractive"
+        />
+      </body>
     </html>
   );
 }

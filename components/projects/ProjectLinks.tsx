@@ -24,6 +24,9 @@ export function ProjectLinks({
           href={url}
           target="_blank"
           rel="noopener noreferrer"
+          data-umami-event="project-click"
+          data-umami-event-project={name}
+          data-umami-event-link={label}
           className="group/link flex min-h-[44px] min-w-[44px] items-center gap-1 transition-colors hover:text-accent"
         >
           {label}
