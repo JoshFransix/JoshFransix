@@ -1,12 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { kinds, projects } from "@/data/projects";
 import { SectionHeading } from "../SectionHeading";
 import { announceChange } from "../swarm/change";
 import { ProjectCard } from "./ProjectCard";
 import { ProjectFilter, type Filter } from "./ProjectFilter";
 import { ProjectRow } from "./ProjectRow";
+import { reflow } from "./reflow";
 
 const hashFor = (filter: Filter) =>
   filter === "all" ? "#projects" : `#projects-${filter}`;
@@ -29,15 +31,22 @@ export function ProjectBrowser() {
   const cards = visible.filter(({ featured }) => featured);
   const rows = visible.filter(({ featured }) => !featured);
 
+  const show = useCallback((next: Filter) => {
+    if (!results.current || shown.current === next) return;
+    reflow(results.current, () => flushSync(() => setFilter(next)));
+  }, []);
+
   useEffect(() => {
+    const first = filterFromHash(window.location.hash);
+    if (first) setFilter(first);
+
     const follow = () => {
       const next = filterFromHash(window.location.hash);
-      if (next) setFilter(next);
+      if (next) show(next);
     };
-    follow();
     window.addEventListener("hashchange", follow);
     return () => window.removeEventListener("hashchange", follow);
-  }, []);
+  }, [show]);
 
   useEffect(() => {
     if (shown.current === filter) return;
@@ -47,19 +56,10 @@ export function ProjectBrowser() {
     setAnnouncement(
       `Showing ${visible.length} ${label ? `${label} ` : ""}projects`,
     );
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    results.current?.animate(
-      [
-        { opacity: 0, transform: "translateY(10px)" },
-        { opacity: 1, transform: "none" },
-      ],
-      { duration: 350, easing: "ease-out" },
-    );
   }, [filter, visible.length]);
 
   const choose = (next: Filter) => {
-    setFilter(next);
+    show(next);
     window.history.replaceState(window.history.state, "", hashFor(next));
   };
 
@@ -80,7 +80,7 @@ export function ProjectBrowser() {
       <p role="status" className="sr-only">
         {announcement}
       </p>
-      <div ref={results}>
+      <div ref={results} className="relative isolate">
         <div className="grid gap-5 md:grid-cols-2">
           {cards.map((project) => (
             <ProjectCard key={project.slug} project={project} />

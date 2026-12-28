@@ -18,6 +18,7 @@ export function Contact() {
         <div className="flex flex-wrap items-center gap-2.5">
           <a
             href={`mailto:${site.email}`}
+            data-umami-event="contact-email-click"
             className="flex min-h-[44px] items-center text-lg font-semibold underline decoration-1 underline-offset-[5px]"
           >
             {site.email}

@@ -14,6 +14,7 @@ export function Footer() {
             href={url}
             target="_blank"
             rel="noopener noreferrer"
+            data-umami-event={`contact-${name.toLowerCase()}-click`}
             className="flex min-h-[44px] items-center transition-colors hover:text-accent"
           >
             {name}
