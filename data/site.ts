@@ -6,7 +6,7 @@ export const site = {
     "Senior full-stack engineer. I take products from the first screen to the database, and on chain when they need it.",
   email: "joshfransix@gmail.com",
   resume:
-    "https://docs.google.com/document/d/1ruBfpbhEYCSFGpVQF0Ma_-pFfLsCgaNhj81QjI6yMy4/edit?usp=sharing",
+    "https://docs.google.com/document/d/1kygxkRJcrCzLa1j8kVZyyQmw9t8TNvGLKDZq-QAmatA/edit?usp=sharing",
 };
 
 export const sections = [
