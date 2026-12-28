@@ -27,7 +27,7 @@ export interface Flow {
 export interface Project {
   slug: string;
   name: string;
-  role: string;
+  role?: string;
   kinds: Kind[];
   /** Featured projects get a card, the rest a row. */
   featured?: boolean;
@@ -61,7 +61,7 @@ export const projects: Project[] = [
   {
     slug: "corniehealth",
     name: "CornieHealth",
-    role: "Senior Frontend Developer",
+    role: "Frontend Engineer",
     kinds: ["frontend"],
     featured: true,
     summary:
@@ -81,9 +81,9 @@ export const projects: Project[] = [
     kinds: ["frontend"],
     featured: true,
     summary:
-      "Software that runs a pharmacy: sales at the counter, stock and prescriptions. A product by MobDoc'r, Nigeria.",
+      "Software that runs a pharmacy: sales at the counter, stock and prescriptions. A product by MobDoc'r.",
     built:
-      "The frontend across the company: the pharmacy app, the ambassador portal, the website and an internal admin console.",
+      "The frontend of every MobDoc'r product: the pharmacy app, the internal admin, the ambassador portal, an offline stock counting app and the website.",
     stack: ["Next.js", "TypeScript", "TanStack Query", "Zustand", "Tailwind CSS"],
     links: [
       { label: "Live", url: "https://pharmflex.mobdocr.com" },
@@ -93,6 +93,38 @@ export const projects: Project[] = [
     shot: {
       src: "/projects/pharmflex.webp",
       alt: "PharmFlex point of sale with two medicines in the cart and the payment options",
+    },
+  },
+  {
+    slug: "startdotcom",
+    name: "StartDotCom",
+    role: "Full-stack Engineer",
+    kinds: ["frontend", "backend"],
+    featured: true,
+    summary:
+      "Describe a business and AI sets it up: website, sales, marketing, CRM, finance and automation in one place.",
+    built: "Frontend and backend features across the platform, as part of a team.",
+    stack: ["Next.js"],
+    links: [{ label: "Live", url: "https://startdotcom.ai" }],
+    shot: {
+      src: "/projects/startdotcom.webp",
+      alt: "StartDotCom home page with the headline Start, run, grow your business in minutes",
+    },
+  },
+  {
+    slug: "msc-store",
+    name: "MSC Store",
+    role: "Frontend Engineer",
+    kinds: ["frontend"],
+    featured: true,
+    summary:
+      "Online marketplace where pharmacies in Nigeria buy medicines and medical supplies.",
+    built: "Frontend features for the marketplace.",
+    stack: ["Nuxt"],
+    links: [{ label: "Live", url: "https://msc.store/pc/" }],
+    shot: {
+      src: "/projects/msc-store.webp",
+      alt: "MSC Store with a row of top selling medicines, their prices and sellers",
     },
   },
   {

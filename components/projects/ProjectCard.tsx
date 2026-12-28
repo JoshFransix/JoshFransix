@@ -20,9 +20,11 @@ export function ProjectCard({ project }: { project: Project }) {
           <h3 className="text-[23px] font-bold leading-tight tracking-tight">
             {name}
           </h3>
-          <p className="mt-1 font-mono text-[13.5px] leading-normal text-accent">
-            {role}
-          </p>
+          {role && (
+            <p className="mt-1 font-mono text-[13.5px] leading-normal text-accent">
+              {role}
+            </p>
+          )}
         </div>
         {shot && flow && (
           <div
