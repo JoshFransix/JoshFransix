@@ -1,84 +1,27 @@
-"use client";
-
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import Link from "next/link";
-import { EnhancedThreeBackground } from "./EnhancedThreeBackground";
-import { Mail } from "lucide-react";
+import { site } from "@/data/site";
+import { Headline } from "./Headline";
 
 export function Hero() {
-  const heroRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (heroRef.current) {
-      const elements = [
-        heroRef.current.querySelector(".hero-greeting"),
-        heroRef.current.querySelector(".hero-name"),
-        heroRef.current.querySelector(".hero-title"),
-        heroRef.current.querySelector(".hero-description"),
-        heroRef.current.querySelector(".hero-cta"),
-      ].filter(Boolean) as Element[];
-
-      // Set initial state
-      gsap.set(elements, { opacity: 0, y: 20 });
-
-      // Animate in
-      const tl = gsap.timeline();
-      elements.forEach((el, index) => {
-        tl.to(
-          el,
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.8,
-            ease: "power3.out",
-          },
-          index * 0.2
-        );
-      });
-    }
-  }, []);
-
   return (
     <section
-      id="hero"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
+      id="top"
+      className="page-section flex min-h-[min(92svh,720px)] overflow-x-clip flex-col items-center justify-center pt-[88px] text-center md:min-h-[min(100svh,820px)]"
     >
-      <EnhancedThreeBackground />
-      <div
-        ref={heroRef}
-        className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center"
-      >
-        <p className="hero-greeting text-accent font-mono text-sm md:text-base mb-4">
-          Hello, my name is
-        </p>
-        <h1 className="hero-name text-5xl md:text-7xl lg:text-8xl font-bold text-foreground mb-4">
-          Joshua Fransix.
-        </h1>
-        <h2 className="hero-title text-4xl md:text-6xl lg:text-7xl font-bold text-foreground/80 mb-6">
-          I'm a Web Engineer.
-        </h2>
-        <p className="hero-description text-lg md:text-xl text-muted max-w-2xl mx-auto mb-10 leading-relaxed">
-          I build scalable, interactive products across frontend and backend,
-          focusing on maintainability, performance, and exceptional user
-          experiences.
-        </p>
-        <div className="hero-cta">
-          <Link
-            href="#contact"
-            className="inline-flex items-center gap-2 px-8 py-3 bg-accent text-white rounded-lg font-medium hover:bg-accent/90 transition-colors"
-            onClick={(e) => {
-              e.preventDefault();
-              const contact = document.getElementById("contact");
-              if (contact) {
-                contact.scrollIntoView({ behavior: "smooth", block: "start" });
-              }
-            }}
-          >
-            <Mail className="w-5 h-5" />
-            Get In Touch
-          </Link>
-        </div>
+      <p className="mb-2 font-mono text-sm text-accent">Hello, my name is</p>
+      <h1 className="text-[clamp(38px,11.6vw,60px)] font-bold leading-[1.08] tracking-[-0.04em] md:text-[clamp(40px,7.4vw,92px)]">
+        {site.name}.
+        <Headline />
+      </h1>
+      <p className="mb-[30px] mt-6 max-w-[34em] text-balance text-[clamp(17px,1.5vw,20px)] leading-relaxed text-muted">
+        {site.description}
+      </p>
+      <div className="flex flex-wrap justify-center gap-3">
+        <a href="#projects" className="button-primary min-h-[48px] text-base">
+          See projects
+        </a>
+        <a href="#contact" className="button-outline min-h-[48px] text-base">
+          Get in touch
+        </a>
       </div>
     </section>
   );

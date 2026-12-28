@@ -1,56 +1,77 @@
-export interface SkillGroup {
-  category: string;
-  skills: string[];
-}
+import type { Kind } from "./projects";
 
-export const skills: SkillGroup[] = [
+export const skills: { kind: Kind; tools: string[] }[] = [
   {
-    category: 'Frontend',
-    skills: [
-      'React',
-      'Next.js',
-      'Vue.js',
-      'Nuxt.js',
-      'TypeScript',
-      'JavaScript',
-      'HTML5',
-      'CSS3',
-      'Tailwind CSS',
-      'Sass',
-      'Vuetify',
-      'Framer Motion',
-      'GSAP',
+    kind: "frontend",
+    tools: [
+      "React",
+      "Next.js",
+      "Vue",
+      "Nuxt",
+      "TypeScript",
+      "Tailwind CSS",
+      "Sass",
+      "Vuetify",
+      "GSAP",
+      "Framer Motion",
+      "TanStack Query",
+      "Zustand",
+      "Pinia",
     ],
   },
   {
-    category: 'Backend',
-    skills: [
-      'Node.js',
-      'Express',
-      'NestJS',
-      'REST APIs',
-      'GraphQL',
-      'PostgreSQL',
-      'MongoDB',
+    kind: "backend",
+    tools: [
+      "Node.js",
+      "Express",
+      "NestJS",
+      "REST",
+      "GraphQL",
+      "PostgreSQL",
+      "MongoDB",
+      "Prisma",
+      "TypeORM",
+      "WebSockets",
+      "Redis",
+      "Docker",
+      "AWS",
     ],
   },
   {
-    category: 'Tools & Infrastructure',
-    skills: [
-      'Git',
-      'Webpack',
-      'Vite',
-      'Docker',
-      'AWS',
-      'Vercel',
-      'Netlify',
-      'WordPress',
-      'Salesforce',
+    kind: "web3",
+    tools: [
+      "Solidity",
+      "Hardhat",
+      "Foundry",
+      "wagmi",
+      "viem",
+      "Solana web3.js",
+      "OpenZeppelin",
+      "Chainlink VRF",
+      "Sign-In with Ethereum",
+      "EIP-712",
     ],
   },
   {
-    category: 'Blockchain',
-    skills: ['Solidity', 'Smart Contracts', 'Web3.js'],
-  }
+    kind: "3d",
+    tools: ["three.js", "React Three Fiber", "GLSL shaders", "Theatre.js"],
+  },
 ];
 
+/** Used across all four kinds, so they have no projects of their own to link to. */
+export const alsoUsed = [
+  "JavaScript",
+  "C# and .NET",
+  "Yjs",
+  "WordPress",
+  "Radix UI",
+  "Vite",
+  "Webpack",
+  "Git",
+  "CI/CD",
+  "Linux servers",
+  "Vercel",
+  "Netlify",
+  "Google Analytics",
+  "Figma",
+];
